@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toGuamLocal } from "@/domain/time/guam-time";
 import { locateBuses } from "@/domain/timetable/bus-position";
+import { SegmentedTabs } from "./segmented-tabs";
 import { ServiceTime } from "./service-time";
 
 export interface TimetableTab {
@@ -83,21 +84,14 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-2">
         {tabs.length > 1 && (
-          <div role="tablist" className="inline-flex rounded-full bg-slate-100 p-1">
-            {tabs.map((t, i) => (
-              <button
-                key={i}
-                role="tab"
-                type="button"
-                aria-selected={i === active}
-                onClick={() => setActive(i)}
-                className={`min-h-9 rounded-full px-4 text-sm font-semibold transition ${i === active ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
-              >
-                {t.label}
-                {t.runsToday && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} aria-label={labels.runsToday} />}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            active={active}
+            onSelect={setActive}
+            items={tabs.map((t) => ({
+              label: t.label,
+              badge: t.runsToday ? <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} aria-label={labels.runsToday} /> : null,
+            }))}
+          />
         )}
         {tab.runsToday !== null && (
           <span className={`text-xs ${tab.runsToday ? "font-medium text-slate-700" : "text-slate-500"}`}>

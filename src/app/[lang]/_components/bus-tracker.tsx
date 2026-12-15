@@ -7,6 +7,7 @@ import type { PublicTripGroup } from "@/lib/data/public";
 import { schematicOn, type Schematic } from "@/lib/schematics";
 import { RouteMap, type MapStop } from "./route-map";
 import { SchematicMap } from "./schematic-map";
+import { SegmentedTabs } from "./segmented-tabs";
 
 export interface BusTrackerLabels {
   title: string;
@@ -130,15 +131,11 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
       </h4>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {!sim && groups.length > 1 && (
-          <div role="group" className="flex gap-1 rounded-full bg-sky-100 p-1 text-xs">
-            {groups.map((g, i) => (
-              <button key={i} type="button" aria-pressed={i === groupIdx}
-                onClick={() => { setGroupIdx(i); setPick(0); }}
-                className={`min-h-8 rounded-full px-4 transition ${i === groupIdx ? "bg-white font-bold text-teal-800 shadow-sm ring-1 ring-teal-300" : "text-sky-900/70 hover:bg-white/60"}`}>
-                {groupLabels[i] ?? i + 1}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            active={groupIdx}
+            onSelect={(i) => { setGroupIdx(i); setPick(0); }}
+            items={groups.map((_, i) => ({ label: groupLabels[i] ?? i + 1 }))}
+          />
         )}
         {!sim && pool.length > 1 && (
           <select
