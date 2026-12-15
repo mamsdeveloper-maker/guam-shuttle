@@ -66,7 +66,7 @@ function Hibiscus() {
  */
 export function PageLoading() {
   return (
-    <div role="status" aria-busy="true" className="loading-scene relative mx-auto flex min-h-[31rem] pb-8 w-full max-w-md flex-col items-center overflow-hidden rounded-3xl shadow-lg ring-1 ring-sky-200">
+    <div role="status" aria-busy="true" className="loading-scene relative mx-auto flex min-h-[28rem] pb-8 w-full max-w-md flex-col items-center overflow-hidden rounded-3xl shadow-lg ring-1 ring-sky-200">
       {/* 하늘의 구름과 모서리 야자수 */}
       <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 h-full w-full">
         <g fill="#fff" opacity="0.92">
@@ -105,22 +105,15 @@ export function PageLoading() {
       <div className="loading-glass relative mt-[9.5rem] flex w-[84%] flex-col items-center gap-4 rounded-[1.75rem] px-6 py-6 text-center text-white">
         <span className="loading-ring" aria-hidden />
         <p className="text-lg font-medium leading-snug drop-shadow-[0_1px_4px_rgba(0,70,140,0.5)]">
-          <span className="ld-t ld-ko"><b className="text-cyan-200">괌</b>의 여행 정보를<br />불러오고 있습니다…</span>
-          <span className="ld-t ld-en">Loading <b className="text-cyan-200">Guam</b><br />travel info…</span>
-          <span className="ld-t ld-ja"><b className="text-cyan-200">グアム</b>の旅行情報を<br />読み込んでいます…</span>
+          <span className="ld-t ld-ko">데이터를 로딩 중입니다.<br />잠시만 기다려 주세요.</span>
+          <span className="ld-t ld-en">Loading data.<br />Just a moment.</span>
+          <span className="ld-t ld-ja">データを読み込み中です。<br />少々お待ちください。</span>
         </p>
         <svg viewBox="-50 -50 100 80" width="74" height="60" aria-hidden className="loading-flower absolute -bottom-5 -left-6">
           <Hibiscus />
         </svg>
       </div>
 
-      <div className="loading-glass relative mt-6 flex items-center gap-3 rounded-full px-5 py-2.5 text-sm text-white">
-        <span aria-hidden>💡</span>
-        <span aria-hidden className="h-4 w-px bg-white/60" />
-        <span className="ld-t ld-ko">잠시만 기다려 주세요 😊</span>
-        <span className="ld-t ld-en">Just a moment 😊</span>
-        <span className="ld-t ld-ja">少々お待ちください 😊</span>
-      </div>
     </div>
   );
 }
