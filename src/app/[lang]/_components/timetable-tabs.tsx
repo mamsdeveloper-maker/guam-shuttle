@@ -62,12 +62,19 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
   // 지금 운행 중인 버스: 정차 중이면 그 정류장 행(at), 이동 중이면 출발한 정류장 행의 아래 구간(after)에 🚌 표시
   const busAt = new Map<number, "at" | "after">();
   const busCols = new Set<number>();
+  // 지나온 구간 표시용: 행 축 위의 버스 진행 위치(실수, 0 = 첫 행). 운행 중인 버스가 없으면 null
+  let progress: number | null = null;
   if (tab.runsToday && nowMin !== null) {
     for (const b of locateBuses(tab.trips, nowMin)) {
       busCols.add(b.trip);
       let r = -1;
       rows.forEach((row, ri) => { if (row.i <= b.from) r = ri; });
-      if (r >= 0) busAt.set(r, b.atStop !== null && rows[r].i === b.atStop ? "at" : "after");
+      if (r >= 0) {
+        busAt.set(r, b.atStop !== null && rows[r].i === b.atStop ? "at" : "after");
+        const nextRow = rows[r + 1];
+        const frac = nextRow && b.atStop === null ? Math.min(1, Math.max(0, (b.x - rows[r].i) / (nextRow.i - rows[r].i))) : 0;
+        progress = Math.max(progress ?? 0, r + frac);
+      }
     }
   }
   const lastColor = lastBusPurple ? LAST_BUS_COLOR : color;
@@ -132,7 +139,19 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
                   <span className="flex items-stretch gap-1.5 sm:gap-2">
                     {/* 노선 타임라인: 세로선 + 정류장 점 (이름이 두 줄이면 함께 늘어남) */}
                     <span aria-hidden className="relative flex min-h-9 w-3 shrink-0 items-center justify-center">
-                      <span className="absolute w-0.5" style={{ background: color, top: ri === 0 ? "50%" : 0, bottom: ri === rows.length - 1 ? "50%" : 0 }} />
+                      {/* 세로선 위·아래 절반. 버스가 지나온 부분은 진하게, 남은 부분은 연하게 */}
+                      {[0, 1].map((half) => {
+                        if ((half === 0 && ri === 0) || (half === 1 && ri === rows.length - 1)) return null;
+                        // half 0: 이전 행에서 이 행으로 오는 구간의 뒤쪽 절반, half 1: 이 행에서 다음 행으로 가는 구간의 앞쪽 절반
+                        const seg = half === 0 ? ri - 1 : ri;
+                        const f = progress === null ? 1 : Math.min(1, Math.max(0, progress - seg));
+                        const done = half === 0 ? Math.min(1, Math.max(0, (f - 0.5) / 0.5)) : Math.min(1, Math.max(0, f / 0.5));
+                        return (
+                          <span key={half} className="absolute w-0.5 overflow-hidden" style={{ background: `${color}40`, top: half === 0 ? 0 : "50%", bottom: half === 0 ? "50%" : 0 }}>
+                            <span className="block w-full" style={{ background: color, height: `${done * 100}%` }} />
+                          </span>
+                        );
+                      })}
                       <span className="relative h-2.5 w-2.5 rounded-full border-2 bg-white" style={{ borderColor: color }} />
                       {busAt.get(ri) && (
                         <span
