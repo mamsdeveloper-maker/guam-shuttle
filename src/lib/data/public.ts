@@ -139,7 +139,7 @@ export async function getShuttleDetail(code: string, locale: Locale): Promise<Pu
   ]);
   const sourceIds = [...new Set((refs ?? []).map((r) => r.source_id))];
   const { data: sources } = sourceIds.length
-    ? await db.from("source").select("name, url, checked_at").in("id", sourceIds)
+    ? await db.from("source").select("id, name, url, checked_at").in("id", sourceIds)
     : { data: [] };
   const directionIds = (routes ?? []).flatMap((r) => (r.route_direction ?? []).map((d: { id: string }) => d.id));
 
@@ -172,6 +172,7 @@ export async function getShuttleDetail(code: string, locale: Locale): Promise<Pu
     ...directionIds,
     ...stopIds,
     ...(notices ?? []).map((n) => n.id),
+    ...(sources ?? []).map((s) => s.id),
   ]);
 
   const directionOut = (d: { id: string; name: string; headsign: string | null }): PublicDirection => {
@@ -242,7 +243,7 @@ export async function getShuttleDetail(code: string, locale: Locale): Promise<Pu
     colorHex: shuttle.color_hex,
     unverified: displayModeFor("stop", shuttle.verification_status) === "UNVERIFIED_BADGE",
     verifiedAt: shuttle.verified_at,
-    sources: (sources ?? []).map((s) => ({ name: s.name, url: s.url, checkedAt: s.checked_at })),
+    sources: (sources ?? []).map((s) => ({ name: t(s.id, "name", s.name)!.value, url: s.url, checkedAt: s.checked_at })),
     eligibility: (elig ?? []).map((e) => ({ type: e.condition_type, isPromotion: e.is_promotion, from: e.effective_from, to: e.effective_to, status: eligibilityStatus(e.effective_from, e.effective_to, today) })),
     notices: (notices ?? []).map((n) => ({ id: n.id, title: t(n.id, "title", n.title)!.value, content: t(n.id, "content", n.content)!.value, severity: n.severity })),
     routes: (routes ?? []).map((r) => ({

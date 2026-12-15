@@ -24,6 +24,7 @@ export const TRANSLATABLE: readonly TranslatableEntity[] = [
   { type: "stop", label: "정류장", labelColumn: "code", fields: [{ name: "name", label: "이름", properNoun: true }, { name: "location_description", label: "위치 설명", multiline: true }] },
   { type: "stop_point", label: "승하차 지점", labelColumn: "id", fields: [{ name: "description", label: "지점 설명", multiline: true }, { name: "landmark_description", label: "주변 랜드마크", multiline: true }] },
   { type: "photo", label: "사진", labelColumn: "id", fields: [{ name: "description", label: "사진 설명", multiline: true }, { name: "direction_description", label: "찍은 방향", multiline: true }] },
+  { type: "source", label: "출처", labelColumn: "name", fields: [{ name: "name", label: "출처 이름" }] },
   { type: "notice", label: "공지", labelColumn: "title", fields: [{ name: "title", label: "제목" }, { name: "content", label: "내용", multiline: true }] },
 ];
 
