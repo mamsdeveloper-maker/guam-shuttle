@@ -84,7 +84,7 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
                 const isNext = ti === nextTrip;
                 const isLast = ti === lastIdx && tab.trips.length > 1;
                 return (
-                  <th key={ti} scope="col" className="border-b border-slate-200 px-2 py-2 text-center text-xs font-medium text-slate-500"
+                  <th key={ti} scope="col" className="border-b border-slate-200 px-1.5 py-2 text-center text-xs font-medium text-slate-500 sm:px-2"
                     style={isNext ? { background: `${color}1a` } : undefined}>
                     <span className="block">{labels.trip.replace("{n}", String(ti + 1))}</span>
                     {isNext ? (
@@ -100,15 +100,18 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
           <tbody>
             {rows.map(({ badge, name, i }, ri) => (
               <tr key={i} className="group">
-                <th scope="row" className="sticky left-0 z-[1] whitespace-nowrap bg-white py-0 pl-3 pr-3 text-left font-medium text-slate-800 group-hover:bg-slate-50">
-                  <span className="flex items-center gap-2">
-                    {/* 노선 타임라인: 세로선 + 정류장 점 */}
-                    <span aria-hidden className="relative flex h-9 w-3 shrink-0 items-center justify-center">
+                {/* 좁은 화면: 이름 칸을 8.5rem 으로 제한하고 줄바꿈 → 운행편이 더 많이 보인다 */}
+                <th scope="row" className="sticky left-0 z-[1] max-w-[8.5rem] bg-white py-0 pl-2 pr-2 text-left text-xs font-medium text-slate-800 group-hover:bg-slate-50 sm:max-w-none sm:whitespace-nowrap sm:pl-3 sm:pr-3 sm:text-sm">
+                  <span className="flex items-stretch gap-1.5 sm:gap-2">
+                    {/* 노선 타임라인: 세로선 + 정류장 점 (이름이 두 줄이면 함께 늘어남) */}
+                    <span aria-hidden className="relative flex min-h-9 w-3 shrink-0 items-center justify-center">
                       <span className="absolute w-0.5" style={{ background: color, top: ri === 0 ? "50%" : 0, bottom: ri === rows.length - 1 ? "50%" : 0 }} />
                       <span className="relative h-2.5 w-2.5 rounded-full border-2 bg-white" style={{ borderColor: color }} />
                     </span>
-                    <span className="w-6 text-right text-[11px] font-semibold text-slate-400">{badge}</span>
-                    {name}
+                    <span className="flex items-center py-1">
+                      <span className="mr-1 w-5 shrink-0 text-right text-[11px] font-semibold text-slate-400 sm:mr-2 sm:w-6">{badge}</span>
+                      <span className="leading-tight">{name}</span>
+                    </span>
                   </span>
                 </th>
                 {tab.trips.map((t, ti) => {
@@ -117,7 +120,7 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
                   const isLast = ti === lastIdx && tab.trips.length > 1;
                   const ends = m !== null && t.slice(i + 1).every((x) => x === null);
                   return (
-                    <td key={ti} className="px-2 text-center group-hover:bg-slate-50"
+                    <td key={ti} className="px-1.5 text-center group-hover:bg-slate-50 sm:px-2"
                       style={isNext ? { background: `${color}12` } : undefined}>
                       {m === null ? (
                         <span className="text-slate-300" aria-label={labels.noStop}>·</span>

@@ -38,7 +38,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
               {dict.meta.title}
             </Link>
             {/* 상세 화면 경로는 요청 시점에 정해지므로 Suspense로 감싼다 (대체 화면은 빈 자리) */}
-            <Suspense fallback={<div className="h-9 w-48 shrink-0" />}>
+            <Suspense fallback={<div className="h-10 w-20 shrink-0" />}>
               <LanguageNav lang={lang} label={dict.nav.language} />
             </Suspense>
           </div>
