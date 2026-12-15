@@ -135,9 +135,9 @@ export function PageLoading() {
 
       {/* 유리 카드: 회전 링과 안내 문구 */}
       <div className="loading-glass relative mt-[9.5rem] flex w-[84%] flex-col items-center gap-4 rounded-[1.75rem] px-6 py-6 text-center text-white">
-        <span className="loading-script flex text-4xl leading-none" aria-label="Håfa Adai">
+        <span className="loading-script flex text-5xl leading-none" aria-label="Håfa Adai">
           {Array.from("Håfa Adai").map((ch, i) => (
-            <span key={i} aria-hidden className="loading-letter" style={{ animationDelay: `${i * 0.09}s` }}>{ch === " " ? "\u00a0" : ch}</span>
+            <span key={i} aria-hidden className="loading-letter" style={{ animationDelay: `${i * 0.09}s`, color: `hsl(${(i * 43 + 335) % 360} 88% 82%)` }}>{ch === " " ? "\u00a0" : ch}</span>
           ))}
         </span>
         <p className="text-lg font-medium leading-snug drop-shadow-[0_1px_4px_rgba(0,70,140,0.5)]">
