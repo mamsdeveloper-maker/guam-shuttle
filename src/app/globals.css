@@ -16,16 +16,15 @@ body {
   .animate-bus-bob { animation: none; }
 }
 
-/* 대기 화면 (괌 라떼스톤·야자수·셔틀) */
-.loading-bus { animation: loading-drive 2.4s linear infinite; }
-.loading-wave { animation: loading-wave 1.6s linear infinite; }
-.loading-palm { animation: loading-sway 2.2s ease-in-out infinite; }
+/* 대기 화면 (괌 깃발·달리는 셔틀) */
+.loading-bus { animation: loading-drive 2.6s linear infinite; }
+.loading-road { animation: loading-road 0.5s linear infinite; }
 @keyframes loading-drive { from { transform: translateX(-34px); } to { transform: translateX(250px); } }
-@keyframes loading-wave { from { transform: translateX(0); } to { transform: translateX(40px); } }
-@keyframes loading-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes loading-road { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
 @media (prefers-reduced-motion: reduce) {
-  .loading-bus, .loading-wave, .loading-palm { animation: none; }
+  .loading-bus, .loading-road { animation: none; }
   .loading-bus { transform: translateX(110px); }
+  .loading-flag { filter: none; }
 }
 .ld-t { display: none; }
 :lang(ko) .ld-ko, :lang(en) .ld-en, :lang(ja) .ld-ja { display: inline; }
