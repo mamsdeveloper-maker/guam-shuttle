@@ -17,70 +17,86 @@ export function UnverifiedBadge({ label }: { label: string }) {
 }
 
 /**
- * 대기 화면: 바람에 흔들리는 괌 깃발(진한 파랑 바탕·빨간 테두리·가운데 뾰족한 타원 문장)과
- * 그 아래를 달리는 셔틀. 문장은 야자수·전통 배(프로아)·바다·GUAM 글자로 단순화해 직접 그렸다.
- * 서버 컴포넌트에서도 쓰이므로 문구는 html lang 에 맞춰 CSS(:lang)로 고른다.
+ * 대기 화면: 괌 해변 풍경 일러스트. 바람에 흔들리는 야자수, 파도 위를 가로지르는 전통 배(프로아),
+ * 멀리 보이는 절벽과 갈매기를 직접 그렸다. 문구는 html lang 에 맞춰 CSS(:lang)로 고른다.
  */
 export function PageLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col items-center gap-3 rounded-xl bg-white py-8 shadow-sm ring-1 ring-slate-200">
-      <svg viewBox="0 0 240 150" width="260" height="162" aria-hidden className="max-w-full">
+      <svg viewBox="0 0 240 150" width="280" height="175" aria-hidden className="max-w-full overflow-hidden rounded-2xl">
         <defs>
-          {/* 깃발이 펄럭이는 효과: 잔물결 노이즈로 화소를 밀어 낸다 */}
-          <filter id="ld-wave" x="-5%" y="-10%" width="110%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves="1" seed="3" result="n">
-              <animate attributeName="baseFrequency" dur="2.6s" values="0.006 0.022;0.011 0.034;0.006 0.022" repeatCount="indefinite" />
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-          <linearGradient id="ld-shade" x1="0" x2="1">
-            <stop offset="0" stopColor="#000" stopOpacity="0.18" />
-            <stop offset="0.35" stopColor="#fff" stopOpacity="0.12" />
-            <stop offset="0.7" stopColor="#000" stopOpacity="0.14" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0.1" />
+          <linearGradient id="ld-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#8fd3f0" />
+            <stop offset="1" stopColor="#f3fbfd" />
           </linearGradient>
-          <clipPath id="ld-seal">
-            <path d="M80 12 C108 28 112 40 112 50 C112 62 108 72 80 88 C52 72 48 62 48 50 C48 40 52 28 80 12Z" />
-          </clipPath>
+          <linearGradient id="ld-sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#35a0d6" />
+            <stop offset="1" stopColor="#1d62a8" />
+          </linearGradient>
+          <radialGradient id="ld-sun" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#fff6c2" />
+            <stop offset="0.45" stopColor="#ffe27a" />
+            <stop offset="1" stopColor="#ffe27a" stopOpacity="0" />
+          </radialGradient>
         </defs>
-        <rect width="240" height="150" rx="12" fill="#eaf6fd" />
-        <circle cx="214" cy="26" r="12" fill="#fde68a" />
-        {/* 깃대 */}
-        <rect x="72" y="14" width="3.5" height="112" rx="1.5" fill="#78716c" />
-        <circle cx="73.7" cy="13" r="3.4" fill="#d6a43c" />
-        {/* 깃발 (가로:세로 = 8:5) */}
-        <g transform="translate(76 20) scale(0.75)" className="loading-flag" filter="url(#ld-wave)">
-          <rect width="160" height="100" fill="#c8102e" />
-          <rect x="5" y="5" width="150" height="90" fill="#1b3a8c" />
-          <path d="M80 12 C108 28 112 40 112 50 C112 62 108 72 80 88 C52 72 48 62 48 50 C48 40 52 28 80 12Z" fill="#fff" />
-          <g clipPath="url(#ld-seal)">
-            <rect x="40" y="10" width="80" height="48" fill="#cfe9f7" />
-            <rect x="40" y="54" width="80" height="40" fill="#2f7fc1" />
-            <path d="M44 60 q4-3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#8cc4ec" strokeWidth="1.2" />
-            <path d="M44 68 q4-3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0" fill="none" stroke="#8cc4ec" strokeWidth="1.2" />
-            {/* 모래사장과 야자수 */}
-            <path d="M74 92 Q96 66 116 62 V94Z" fill="#f1d9a0" />
-            <path d="M101 68 Q105 54 99 40" fill="none" stroke="#7c4a1e" strokeWidth="2.2" strokeLinecap="round" />
-            <g fill="#2e8b3e">
-              <path d="M99 40 Q90 34 83 40 Q92 38 99 43Z" />
-              <path d="M99 40 Q96 31 88 30 Q95 34 99 43Z" />
-              <path d="M99 40 Q104 31 112 32 Q104 36 99 43Z" />
-              <path d="M99 40 Q108 36 114 42 Q106 40 99 43Z" />
-            </g>
-            {/* 전통 배(프로아): 선체, 돛, 균형 장치 */}
-            <path d="M52 63 Q64 69 78 63 L76 60.5 H54Z" fill="#7c4a1e" />
-            <path d="M66 60.5 V40 L78 58Z" fill="#fff7e6" stroke="#caa86a" strokeWidth="0.8" />
-            <path d="M52 68 H72" stroke="#7c4a1e" strokeWidth="1.2" />
-          </g>
-          <path d="M80 12 C108 28 112 40 112 50 C112 62 108 72 80 88 C52 72 48 62 48 50 C48 40 52 28 80 12Z" fill="none" stroke="#c8102e" strokeWidth="2.4" />
-          <text x="80" y="57.5" textAnchor="middle" fontSize="11" fontWeight="800" letterSpacing="0.6" fill="#c8102e" stroke="#fff" strokeWidth="1.1" paintOrder="stroke" fontFamily="system-ui, sans-serif">GUAM</text>
-          <rect width="160" height="100" fill="url(#ld-shade)" />
+        <rect width="240" height="150" fill="url(#ld-sky)" />
+        <circle cx="188" cy="34" r="30" fill="url(#ld-sun)" />
+        <circle cx="188" cy="34" r="11" fill="#ffe27a" />
+        {/* 구름 */}
+        <g fill="#fff" opacity="0.9">
+          <g className="loading-cloud"><ellipse cx="60" cy="30" rx="18" ry="5" /><ellipse cx="72" cy="26" rx="11" ry="5" /></g>
+          <g className="loading-cloud loading-cloud-2"><ellipse cx="140" cy="52" rx="14" ry="4" /><ellipse cx="149" cy="48.5" rx="8" ry="4" /></g>
         </g>
-        {/* 길과 달리는 셔틀 */}
-        <rect x="0" y="130" width="240" height="20" fill="#475569" />
-        <path className="loading-road" d="M0 140 H240" stroke="#fde68a" strokeWidth="2" strokeDasharray="12 10" fill="none" />
-        <g className="loading-bus">
-          <text y="141" fontSize="26">🚌</text>
+        {/* 갈매기 */}
+        <g className="loading-bird" fill="none" stroke="#475569" strokeWidth="1.3" strokeLinecap="round">
+          <path d="M104 40 q4-5 8 0 q4-5 8 0" />
+          <path d="M124 52 q3-4 6 0 q3-4 6 0" />
+        </g>
+        {/* 멀리 보이는 절벽과 섬 */}
+        <path d="M0 84 V64 Q10 58 20 56 L34 46 L44 48 L52 62 Q62 66 70 74 L76 84Z" fill="#4b8a73" />
+        <path d="M34 46 L44 48 L52 62 L40 60Z" fill="#6fae8f" />
+        <path d="M150 84 Q172 72 196 78 Q212 76 232 84Z" fill="#7bb899" opacity="0.8" />
+        {/* 바다 */}
+        <rect y="82" width="240" height="68" fill="url(#ld-sea)" />
+        <g fill="none" strokeLinecap="round">
+          <path className="loading-wave" d="M-40 94 q10-5 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#bfe7fa" strokeWidth="1.6" opacity="0.75" />
+          <path className="loading-wave loading-wave-2" d="M-40 108 q12-6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" stroke="#8fd0f0" strokeWidth="1.6" opacity="0.6" />
+          <path className="loading-wave" d="M-40 124 q14-7 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#6bb9e6" strokeWidth="1.8" opacity="0.5" />
+        </g>
+        {/* 전통 배(프로아): 파도 위를 가로질러 항해 */}
+        <g className="loading-proa">
+          <g className="loading-bob">
+            <path d="M10 -4 L10 -34 L34 -6Z" fill="#fff7e6" stroke="#d9b877" strokeWidth="1" strokeLinejoin="round" />
+            <path d="M10 -34 L10 -2" stroke="#7c4a1e" strokeWidth="1.6" />
+            <path d="M-2 0 Q18 8 40 0 L37 -5 H1Z" fill="#8a5424" stroke="#5a3513" strokeWidth="0.8" />
+            {/* 균형 장치(아웃리거) */}
+            <path d="M6 -2 L-6 6 M26 -2 L16 7" stroke="#7c4a1e" strokeWidth="1.3" />
+            <path d="M-14 7 Q5 11 24 7 Q5 4 -14 7Z" fill="#a8672f" stroke="#5a3513" strokeWidth="0.7" />
+          </g>
+        </g>
+        {/* 해변과 야자수 */}
+        <path d="M150 150 Q168 112 214 104 Q232 102 240 106 V150Z" fill="#f4dca4" />
+        <path d="M168 150 Q186 124 222 116 Q234 114 240 116 V150Z" fill="#ecc98a" opacity="0.7" />
+        <g className="loading-palm" style={{ transformOrigin: "200px 112px" }}>
+          <path d="M200 112 Q206 88 196 62" fill="none" stroke="#7c4a1e" strokeWidth="4" strokeLinecap="round" />
+          <g fill="#2e8b3e" stroke="#1f6b2e" strokeWidth="0.5">
+            <path d="M196 62 Q182 52 168 58 Q184 56 197 66Z" />
+            <path d="M196 62 Q186 44 170 42 Q186 48 196 66Z" />
+            <path d="M196 62 Q198 44 190 34 Q200 46 198 66Z" />
+            <path d="M196 62 Q208 46 222 46 Q208 52 197 66Z" />
+            <path d="M196 62 Q214 56 226 64 Q212 62 197 67Z" />
+          </g>
+          <circle cx="193" cy="67" r="2.6" fill="#6b3f17" />
+          <circle cx="199" cy="68" r="2.6" fill="#6b3f17" />
+        </g>
+        <g className="loading-palm loading-palm-2" style={{ transformOrigin: "224px 118px" }}>
+          <path d="M224 118 Q228 104 222 90" fill="none" stroke="#7c4a1e" strokeWidth="3" strokeLinecap="round" />
+          <g fill="#3a9b4a">
+            <path d="M222 90 Q212 84 203 89 Q214 86 223 93Z" />
+            <path d="M222 90 Q216 78 206 77 Q216 82 222 93Z" />
+            <path d="M222 90 Q230 78 238 80 Q230 85 223 93Z" />
+            <path d="M222 90 Q234 88 240 94 Q232 92 223 94Z" />
+          </g>
         </g>
       </svg>
       <p className="text-sm text-slate-500">

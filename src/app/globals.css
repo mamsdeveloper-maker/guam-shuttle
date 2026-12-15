@@ -16,15 +16,25 @@ body {
   .animate-bus-bob { animation: none; }
 }
 
-/* 대기 화면 (괌 깃발·달리는 셔틀) */
-.loading-bus { animation: loading-drive 2.6s linear infinite; }
-.loading-road { animation: loading-road 0.5s linear infinite; }
-@keyframes loading-drive { from { transform: translateX(-34px); } to { transform: translateX(250px); } }
-@keyframes loading-road { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -22; } }
+/* 대기 화면 (괌 해변 풍경: 프로아·야자수·파도) */
+.loading-proa { transform: translate(-50px, 92px); animation: loading-sail 6.5s linear infinite; }
+.loading-bob { animation: loading-bob 1.3s ease-in-out infinite; }
+.loading-wave { animation: loading-wave 3s linear infinite; }
+.loading-wave-2 { animation-duration: 4.4s; animation-direction: reverse; }
+.loading-palm { animation: loading-sway 2.6s ease-in-out infinite; }
+.loading-palm-2 { animation-duration: 3.1s; animation-delay: -1s; }
+.loading-cloud { animation: loading-cloud 22s linear infinite; }
+.loading-cloud-2 { animation-duration: 30s; animation-delay: -12s; }
+.loading-bird { animation: loading-bird 3.2s ease-in-out infinite; }
+@keyframes loading-sail { from { transform: translate(-50px, 92px); } to { transform: translate(210px, 92px); } }
+@keyframes loading-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-2.5px) rotate(2deg); } }
+@keyframes loading-wave { from { transform: translateX(0); } to { transform: translateX(40px); } }
+@keyframes loading-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes loading-cloud { from { transform: translateX(-20px); } to { transform: translateX(60px); } }
+@keyframes loading-bird { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(6px, -3px); } }
 @media (prefers-reduced-motion: reduce) {
-  .loading-bus, .loading-road { animation: none; }
-  .loading-bus { transform: translateX(110px); }
-  .loading-flag { filter: none; }
+  .loading-proa, .loading-bob, .loading-wave, .loading-palm, .loading-cloud, .loading-bird { animation: none; }
+  .loading-proa { transform: translate(90px, 92px); }
 }
 .ld-t { display: none; }
 :lang(ko) .ld-ko, :lang(en) .ld-en, :lang(ja) .ld-ja { display: inline; }
