@@ -17,8 +17,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="sky-band relative overflow-hidden rounded-3xl p-5 pb-6 text-white shadow-md">
         <svg viewBox="0 0 320 90" aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 w-full">
           <g fill="#fff" opacity="0.85">
-            <ellipse cx="46" cy="30" rx="34" ry="9" /><ellipse cx="70" cy="22" rx="22" ry="11" />
-            <ellipse cx="262" cy="52" rx="28" ry="8" /><ellipse cx="280" cy="45" rx="16" ry="9" />
+            <ellipse cx="288" cy="20" rx="30" ry="8" /><ellipse cx="302" cy="13" rx="18" ry="9" />
+            <ellipse cx="262" cy="42" rx="16" ry="5" opacity="0.7" />
           </g>
         </svg>
         <p className="font-script relative text-4xl leading-tight drop-shadow-[0_2px_6px_rgba(0,90,150,0.35)]">Håfa Adai!</p>
