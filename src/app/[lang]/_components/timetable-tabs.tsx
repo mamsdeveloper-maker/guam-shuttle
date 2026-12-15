@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { toGuamLocal } from "@/domain/time/guam-time";
 import { locateBuses } from "@/domain/timetable/bus-position";
 import { SegmentedTabs } from "./segmented-tabs";
+import { StatusPill } from "./status-pill";
 import { ServiceTime } from "./service-time";
 
 export interface TimetableTab {
@@ -89,14 +90,13 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
             onSelect={setActive}
             items={tabs.map((t) => ({
               label: t.label,
-              badge: t.runsToday ? <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} aria-label={labels.runsToday} /> : null,
             }))}
           />
         )}
         {tab.runsToday !== null && (
-          <span className={`text-xs ${tab.runsToday ? "font-medium text-slate-700" : "text-slate-500"}`}>
-            {tab.runsToday ? `● ${labels.runsToday}` : labels.notToday}
-          </span>
+          <StatusPill tone={tab.runsToday ? "live" : "muted"} dot={tab.runsToday}>
+            {tab.runsToday ? labels.runsToday : labels.notToday}
+          </StatusPill>
         )}
       </div>
       {tab.exceptions && <p className="text-xs text-amber-800">{labels.exceptions}: {tab.exceptions}</p>}
@@ -105,20 +105,20 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
         <table className="min-w-full border-separate border-spacing-0 text-sm tabular-nums">
           <thead>
             <tr>
-              <th scope="col" className="sticky left-0 z-[1] border-b border-slate-200 bg-white px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+              <th scope="col" className="sticky left-0 z-[1] border-b border-sky-100 bg-sky-50 px-3 py-2.5 text-left text-xs font-bold text-slate-600">
                 {labels.stop}
               </th>
               {tab.trips.map((_, ti) => {
                 const isNext = ti === nextTrip;
                 const isLast = ti === lastIdx && tab.trips.length > 1;
                 return (
-                  <th key={ti} scope="col" className="border-b border-slate-200 px-1.5 py-2 text-center text-xs font-medium text-slate-500 sm:px-2"
-                    style={isNext ? { background: `${color}1a` } : undefined}>
+                  <th key={ti} scope="col" className="border-b border-sky-100 bg-sky-50 px-1.5 py-2 text-center text-sm font-bold text-slate-700 sm:px-2"
+                    style={isNext ? { background: `${color}26` } : undefined}>
                     <span className="block">{labels.trip.replace("{n}", String(ti + 1))}</span>
                     {isNext ? (
-                      <span className="mt-0.5 inline-block rounded-full px-1.5 text-[10px] font-bold text-slate-800" style={{ background: `${color}33`, boxShadow: `inset 0 0 0 1px ${color}88` }}>{labels.next}</span>
+                      <StatusPill tone="accent" color={color} className="mt-0.5">{labels.next}</StatusPill>
                     ) : isLast ? (
-                      <span className="mt-0.5 inline-block rounded-full border px-1.5 text-[10px] font-bold" style={{ color: lastColor, borderColor: lastColor }}>{labels.lastBus}</span>
+                      <StatusPill tone="last" className="mt-0.5">{labels.lastBus}</StatusPill>
                     ) : null}
                   </th>
                 );
