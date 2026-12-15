@@ -16,109 +16,111 @@ export function UnverifiedBadge({ label }: { label: string }) {
   return <span className="shrink-0 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">{label}</span>;
 }
 
-const INK = "#241a45";
-
 /** 야자수 잎 하나: 줄기 끝(0,0)에서 각도 deg 방향으로 휘어 늘어지는 뾰족한 잎 모양 */
 function frond(deg: number, len: number): string {
   const r = (deg * Math.PI) / 180;
   const ex = len * Math.cos(r);
-  const ey = len * Math.sin(r) + len * 0.32; // 끝이 아래로 처진다
-  const mx = (len * 0.55) * Math.cos(r);
-  const my = (len * 0.55) * Math.sin(r) - len * 0.14;
-  const nx = -Math.sin(r) * 2.6;
-  const ny = Math.cos(r) * 2.6;
+  const ey = len * Math.sin(r) + len * 0.3;
+  const mx = len * 0.55 * Math.cos(r);
+  const my = len * 0.55 * Math.sin(r) - len * 0.13;
+  const nx = -Math.sin(r) * 5;
+  const ny = Math.cos(r) * 5;
   return `M0 0 Q${(mx + nx).toFixed(1)} ${(my + ny).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${(mx - nx).toFixed(1)} ${(my - ny).toFixed(1)} 0 0Z`;
 }
 
-function Palm({ x, y, h, lean, className }: { x: number; y: number; h: number; lean: number; className?: string }) {
-  const tx = x + lean;
-  const ty = y - h;
-  const angles = [-172, -148, -125, -100, -78, -55, -32, -8];
+/** 모서리에서 뻗어 나오는 야자수 잎 다발 */
+function PalmLeaves({ angles, len, className }: { angles: number[]; len: number; className?: string }) {
   return (
-    <g className={className} style={{ transformOrigin: `${x}px ${y}px` }}>
-      <path d={`M${x} ${y} Q${x + lean * 0.2} ${y - h * 0.55} ${tx} ${ty}`} fill="none" stroke={INK} strokeWidth={h > 40 ? 4 : 3} strokeLinecap="round" />
-      <g transform={`translate(${tx} ${ty})`} fill={INK}>
-        {angles.map((a, i) => <path key={a} d={frond(a, i % 2 ? h * 0.55 : h * 0.68)} />)}
-        <circle cx="-2" cy="3" r="2.2" />
-        <circle cx="2.4" cy="3.4" r="2.2" />
-      </g>
+    <g className={className}>
+      {angles.map((a, i) => (
+        <g key={a}>
+          <path d={frond(a, i % 2 ? len * 0.82 : len)} fill={i % 2 ? "#4f9a2f" : "#6db83f"} />
+          <path d={frond(a, i % 2 ? len * 0.8 : len * 0.97)} fill="none" stroke="#2f6f1d" strokeWidth="0.8" opacity="0.55" />
+        </g>
+      ))}
+    </g>
+  );
+}
+
+/** 히비스커스(무궁화속) 꽃: 괌 사람들이 즐겨 쓰는 열대 꽃 */
+function Hibiscus() {
+  return (
+    <g>
+      <path d="M-34 6 Q-16 -24 6 -10 Q-8 8 -34 6Z" fill="#2f7a46" />
+      <path d="M30 10 Q20 -18 -2 -8 Q10 10 30 10Z" fill="#3b8a52" />
+      {[0, 72, 144, 216, 288].map((r) => (
+        <path key={r} transform={`rotate(${r})`} d="M0 0 C-17 -8 -19 -30 0 -36 C19 -30 17 -8 0 0Z" fill="#ff7a8e" stroke="#ff5a73" strokeWidth="0.6" />
+      ))}
+      <circle r="8" fill="#d63a5a" opacity="0.65" />
+      <path d="M0 0 Q9 -14 20 -22" fill="none" stroke="#f7d251" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="20.5" cy="-22.5" r="2.6" fill="#f7a82c" />
+      <circle cx="16" cy="-17" r="1.6" fill="#f7a82c" />
     </g>
   );
 }
 
 /**
- * 대기 화면: 괌의 노을 해변을 실루엣으로 표현한 일러스트.
- * 노을빛 하늘과 바다 위로 야자수와 절벽, 항해하는 전통 배(프로아)가 검붉은 보랏빛 실루엣으로 보인다.
+ * 대기 화면: 맑은 하늘과 청록빛 바다, 반투명 유리 카드 속 회전 링과 안내 문구.
+ * 배경에 실제 사진을 쓰려면 .loading-scene 의 background-image 에 압축한 이미지(수십 KB)를 추가한다.
  * 문구는 html lang 에 맞춰 CSS(:lang)로 고른다.
  */
 export function PageLoading() {
   return (
-    <div role="status" aria-busy="true" className="flex flex-col items-center gap-3 rounded-xl bg-white py-8 shadow-sm ring-1 ring-slate-200">
-      <svg viewBox="0 0 240 150" width="280" height="175" aria-hidden className="max-w-full overflow-hidden rounded-2xl">
-        <defs>
-          <linearGradient id="ld-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#4a3f8f" />
-            <stop offset="0.45" stopColor="#d9627a" />
-            <stop offset="0.8" stopColor="#ff9f6b" />
-            <stop offset="1" stopColor="#ffd08a" />
-          </linearGradient>
-          <linearGradient id="ld-sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#ff9a6a" />
-            <stop offset="0.35" stopColor="#b64f7c" />
-            <stop offset="1" stopColor="#3a2a6b" />
-          </linearGradient>
-          <radialGradient id="ld-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#fff3c4" stopOpacity="0.95" />
-            <stop offset="0.35" stopColor="#ffd27a" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#ff9f6b" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="240" height="150" fill="url(#ld-sky)" />
-        {/* 해와 번지는 빛 */}
-        <circle className="loading-sun" cx="118" cy="88" r="52" fill="url(#ld-glow)" />
-        <path d="M100 88 A18 18 0 0 1 136 88Z" fill="#fff0b8" />
-        {/* 바다와 물결에 비친 빛 */}
-        <rect y="88" width="240" height="62" fill="url(#ld-sea)" />
-        <g stroke="#ffe3a0" strokeLinecap="round" className="loading-shimmer">
-          <path d="M104 93 H132" strokeWidth="2.2" />
-          <path d="M108 99 H128" strokeWidth="2" opacity="0.85" />
-          <path d="M101 105 H122 M128 105 H137" strokeWidth="2" opacity="0.7" />
-          <path d="M110 112 H126" strokeWidth="1.8" opacity="0.55" />
-          <path d="M104 119 H114 M121 119 H132" strokeWidth="1.6" opacity="0.4" />
-          <path d="M112 127 H124" strokeWidth="1.4" opacity="0.28" />
+    <div role="status" aria-busy="true" className="loading-scene relative mx-auto flex min-h-[31rem] pb-8 w-full max-w-md flex-col items-center overflow-hidden rounded-3xl shadow-lg ring-1 ring-sky-200">
+      {/* 하늘의 구름과 모서리 야자수 */}
+      <svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMid slice" aria-hidden className="absolute inset-0 h-full w-full">
+        <g fill="#fff" opacity="0.92">
+          <g className="loading-cloud"><ellipse cx="56" cy="52" rx="44" ry="13" /><ellipse cx="86" cy="40" rx="30" ry="15" /><ellipse cx="34" cy="44" rx="24" ry="11" /></g>
+          <g className="loading-cloud loading-cloud-2"><ellipse cx="318" cy="150" rx="34" ry="10" /><ellipse cx="338" cy="140" rx="22" ry="11" /></g>
+          <g className="loading-cloud loading-cloud-3"><ellipse cx="108" cy="150" rx="30" ry="9" opacity="0.8" /><ellipse cx="126" cy="142" rx="18" ry="9" opacity="0.8" /></g>
         </g>
-        <g fill="none" strokeLinecap="round" stroke="#ffc58c" opacity="0.35">
-          <path className="loading-wave" d="M-40 100 q10-4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" strokeWidth="1.2" />
-          <path className="loading-wave loading-wave-2" d="M-40 116 q12-5 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0" strokeWidth="1.4" />
+        {/* 멀리 보이는 해안 절벽과 호텔 */}
+        <path d="M228 206 Q250 190 300 188 L300 214 L228 214Z" fill="#4c9a5a" opacity="0.9" />
+        <g fill="#f4f7fa">
+          <rect x="292" y="168" width="22" height="46" rx="1.5" />
+          <rect x="270" y="190" width="24" height="24" rx="1.5" opacity="0.95" />
         </g>
-        {/* 갈매기 */}
-        <g className="loading-bird" fill="none" stroke={INK} strokeWidth="1.3" strokeLinecap="round">
-          <path d="M148 38 q4-5 8 0 q4-5 8 0" />
-          <path d="M170 50 q3-4 6 0 q3-4 6 0" />
+        <g fill="#9bb5c9" opacity="0.7">
+          {[0, 1, 2, 3, 4].map((i) => <rect key={i} x="295" y={173 + i * 8} width="16" height="1.6" />)}
         </g>
-        {/* 왼쪽 절벽 (수직으로 깎인 해안 절벽) */}
-        <path d="M0 90 V56 L9 53 L16 40 L28 38 L31 50 L38 58 L40 72 L52 90Z" fill={INK} />
-        {/* 항해하는 전통 배(프로아) */}
-        <g className="loading-proa">
-          <g className="loading-bob" fill={INK} stroke={INK}>
-            <path d="M12 -3 L12 -36 Q27 -22 38 -5Z" strokeWidth="0.8" strokeLinejoin="round" />
-            <rect x="11" y="-37" width="2" height="36" stroke="none" />
-            <path d="M-3 0 Q18 9 42 -1 L40 -5 H0Z" strokeWidth="0.8" />
-            <path d="M7 -1 L-8 7 M29 -1 L19 8" fill="none" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M-16 8 Q4 12 24 8 Q4 4 -16 8Z" strokeWidth="0.8" />
-          </g>
+        {/* 오른쪽 위·아래 야자수 */}
+        <g transform="translate(410 -14)"><PalmLeaves angles={[188, 168, 148, 128, 108, 90]} len={175} className="loading-palm" /></g>
+        <g transform="translate(410 452)"><PalmLeaves angles={[-195, -168, -142, -116]} len={120} className="loading-palm loading-palm-2" /></g>
+        <g transform="translate(-10 458)"><PalmLeaves angles={[-78, -55, -32, -10]} len={105} className="loading-palm loading-palm-3" /></g>
+        {/* 점선 비행 경로와 비행기 */}
+        <path id="ld-route" d="M52 232 Q110 196 200 204 T330 214" fill="none" stroke="#fff" strokeWidth="1.8" strokeDasharray="6 6" opacity="0.9" />
+        <path d="M52 218 c-6 0-9 4-9 8 c0 6 9 14 9 14 s9-8 9-14 c0-4-3-8-9-8Z" fill="#fff" />
+        <circle cx="52" cy="226" r="3.2" fill="#2aa3e6" />
+        <g className="loading-plane">
+          <path d="M0 0 l-4 -6 h4 l9 7 l14 -1 q5 0 5 3 q0 3 -5 3 l-14 -1 l-9 7 h-4 l4 -6 l-11 -1 l-5 3 h-3 l2 -4 l-2 -4 h3 l5 3Z" fill="#fff" stroke="#9cc3e6" strokeWidth="0.8" transform="translate(-14 -4) scale(0.9)" />
         </g>
-        {/* 오른쪽 해변과 야자수 */}
-        <path d="M150 150 Q172 100 214 94 Q232 92 240 96 V150Z" fill={INK} />
-        <Palm x={198} y={98} h={50} lean={-8} className="loading-palm" />
-        <Palm x={222} y={100} h={34} lean={5} className="loading-palm loading-palm-2" />
-        <Palm x={176} y={106} h={26} lean={-4} className="loading-palm loading-palm-3" />
       </svg>
-      <p className="text-sm text-slate-500">
-        <span className="ld-t ld-ko">Håfa Adai! 잠시만 기다려 주세요…</span>
-        <span className="ld-t ld-en">Håfa Adai! Just a moment…</span>
-        <span className="ld-t ld-ja">Håfa Adai! 少々お待ちください…</span>
-      </p>
+
+      <div className="relative mt-9 flex flex-col items-center text-white drop-shadow-[0_1px_6px_rgba(0,70,140,0.45)]">
+        <span className="loading-script text-6xl leading-none">Guam</span>
+        <span className="mt-1.5 text-[10px] font-medium tracking-[0.32em]">GOOD VIBES ONLY</span>
+      </div>
+
+      {/* 유리 카드: 회전 링과 안내 문구 */}
+      <div className="loading-glass relative mt-[9.5rem] flex w-[84%] flex-col items-center gap-4 rounded-[1.75rem] px-6 py-6 text-center text-white">
+        <span className="loading-ring" aria-hidden />
+        <p className="text-lg font-medium leading-snug drop-shadow-[0_1px_4px_rgba(0,70,140,0.5)]">
+          <span className="ld-t ld-ko"><b className="text-cyan-200">괌</b>의 여행 정보를<br />불러오고 있습니다…</span>
+          <span className="ld-t ld-en">Loading <b className="text-cyan-200">Guam</b><br />travel info…</span>
+          <span className="ld-t ld-ja"><b className="text-cyan-200">グアム</b>の旅行情報を<br />読み込んでいます…</span>
+        </p>
+        <svg viewBox="-50 -50 100 80" width="74" height="60" aria-hidden className="loading-flower absolute -bottom-5 -left-6">
+          <Hibiscus />
+        </svg>
+      </div>
+
+      <div className="loading-glass relative mt-6 flex items-center gap-3 rounded-full px-5 py-2.5 text-sm text-white">
+        <span aria-hidden>💡</span>
+        <span aria-hidden className="h-4 w-px bg-white/60" />
+        <span className="ld-t ld-ko">잠시만 기다려 주세요 😊</span>
+        <span className="ld-t ld-en">Just a moment 😊</span>
+        <span className="ld-t ld-ja">少々お待ちください 😊</span>
+      </div>
     </div>
   );
 }
