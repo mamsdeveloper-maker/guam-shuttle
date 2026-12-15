@@ -1,10 +1,36 @@
 @import "tailwindcss";
 
+/* 부드러운 폰트: 라틴은 Nunito, 한글은 고운 돋움, 일본어는 M PLUS Rounded. 제목은 Jua(둥근 한글 제목체) */
 body {
-  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-family: var(--font-nunito), var(--font-gowun), var(--font-mplus), system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+  background: #f1fafc;
+  letter-spacing: 0.005em;
 }
+h1, h2, h3, h4 {
+  font-family: var(--font-jua), var(--font-nunito), var(--font-mplus), var(--font-gowun), system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.font-script { font-family: "Segoe Script", "Snell Roundhand", "Brush Script MT", "Apple Chancery", cursive; font-style: italic; font-weight: 600; }
 
+/* 괌 테마 색: 청록 계열을 바다색으로, 회색 계열은 살짝 청록빛 */
 @theme {
+  --color-teal-50: #eafafb;
+  --color-teal-100: #d5f2f6;
+  --color-teal-200: #aee6ee;
+  --color-teal-300: #7fd6e1;
+  --color-teal-400: #4cc5d4;
+  --color-teal-500: #25b8c8;
+  --color-teal-600: #1b9fae;
+  --color-teal-700: #13808c;
+  --color-teal-800: #11646e;
+  --color-teal-900: #104d55;
+  --color-slate-50: #f3fbfd;
+  --color-slate-100: #e6f4f7;
+  --color-slate-200: #d4e9ee;
+  --color-slate-300: #bcd9e0;
+  --color-slate-500: #587f8b;
+  --color-slate-600: #456b77;
   --animate-bus-bob: bus-bob 0.6s ease-in-out infinite;
   @keyframes bus-bob {
     0%, 100% { translate: 0 0; }
@@ -77,3 +103,28 @@ body {
   text-align: center;
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
 }
+
+/* 하늘색 띠(머리글·첫 화면) */
+.sky-band {
+  background: linear-gradient(180deg, #55b2ee 0%, #8fd5f4 62%, #bdecf0 100%);
+}
+.sky-header {
+  position: relative;
+  background: linear-gradient(180deg, #55b2ee 0%, #7ac9f2 100%);
+  box-shadow: 0 2px 10px rgb(40 140 190 / 0.18);
+}
+.sky-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -9px; height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H80 V2 Q70 9 60 2 T40 2 T20 2 T0 2Z' fill='%237ac9f2'/%3E%3C/svg%3E") repeat-x;
+  background-size: 80px 10px;
+  pointer-events: none;
+}
+.soft-card {
+  background: #fff;
+  border: 1px solid #dff0f4;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgb(40 140 170 / 0.1);
+}
+.soft-card:hover { box-shadow: 0 4px 16px rgb(40 140 170 / 0.18); }
