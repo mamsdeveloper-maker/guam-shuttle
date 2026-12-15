@@ -23,9 +23,8 @@ export async function requireAdmin(options: { write?: boolean } = {}): Promise<A
   const { data: me } = await db.from("admin_user").select("role_code, is_active").eq("id", user.id).maybeSingle();
   if (!me || !me.is_active) redirect("/admin/login?error=not_admin");
 
-  // [개발 중 MFA 비활성화] 출시 전 아래 두 줄 주석 해제 + DB 마이그레이션 20261210000300 되돌리기
-  // const { data: aal } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
-  // if (aal?.currentLevel !== "aal2") redirect("/admin/mfa");
+  const { data: aal } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal?.currentLevel !== "aal2") redirect("/admin/mfa");
 
   if (options.write && me.role_code !== "ADMIN") redirect("/admin?error=read_only");
 

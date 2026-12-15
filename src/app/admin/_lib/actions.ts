@@ -43,9 +43,7 @@ export async function signIn(_: ActionState, formData: FormData): Promise<Action
   const db = await getSessionClient();
   const { error } = await db.auth.signInWithPassword({ email, password });
   if (error) return { error: "로그인하지 못했습니다. 이메일과 비밀번호를 확인하세요." };
-  // [개발 중 MFA 비활성화] 출시 전 아래 줄을 redirect("/admin/mfa")로 되돌릴 것
-  // redirect("/admin/mfa");
-  redirect("/admin");
+  redirect("/admin/mfa");
 }
 
 export async function signOut(): Promise<void> {
