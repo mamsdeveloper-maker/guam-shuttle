@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toGuamLocal } from "@/domain/time/guam-time";
 import { ServiceTime } from "./service-time";
 
@@ -38,6 +38,21 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
   }, []);
 
   const tab = tabs[active];
+  const scroller = useRef<HTMLDivElement>(null);
+  const scrolledFor = useRef<number | null>(null);
+  // 현재 시각 기준 다음 편(없으면 마지막 편) 열이 이름 칸 바로 옆에 오도록 가로 스크롤 (탭마다 한 번)
+  useEffect(() => {
+    const box = scroller.current;
+    if (!box || nowMin === null || !tab || scrolledFor.current === active) return;
+    scrolledFor.current = active;
+    const f = (t: (number | null)[]) => t.find((m) => m !== null) ?? Infinity;
+    let idx = tab.trips.findIndex((t) => f(t) >= nowMin);
+    if (idx < 0) idx = tab.trips.length - 1;
+    // 직전 편이 아직 운행 중일 수 있으니 한 편 앞부터 보여 준다
+    const target = box.querySelectorAll<HTMLElement>("thead th")[Math.max(0, idx - 1) + 1];
+    const sticky = box.querySelector<HTMLElement>("thead th")?.offsetWidth ?? 0;
+    if (target) box.scrollLeft = Math.max(0, target.offsetLeft - sticky);
+  }, [active, nowMin, tab]);
   if (!tab) return null;
   const rows = stops.map((s, i) => ({ ...s, i })).filter(({ i }) => tab.trips.some((t) => t[i] !== null));
   const first = (t: (number | null)[]) => t.find((m) => m !== null) ?? Infinity;
@@ -73,7 +88,7 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
       </div>
       {tab.exceptions && <p className="text-xs text-amber-800">{labels.exceptions}: {tab.exceptions}</p>}
 
-      <div role="tabpanel" className="overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+      <div ref={scroller} role="tabpanel" className="overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
         <table className="min-w-full border-separate border-spacing-0 text-sm tabular-nums">
           <thead>
             <tr>
