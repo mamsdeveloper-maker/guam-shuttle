@@ -126,13 +126,6 @@ export function PageLoading() {
         <g transform="translate(410 -14)"><PalmLeaves angles={[188, 168, 148, 128, 108, 90]} len={175} className="loading-palm" /></g>
         <g transform="translate(410 452)"><PalmLeaves angles={[-195, -168, -142, -116]} len={120} className="loading-palm loading-palm-2" /></g>
         <g transform="translate(-10 458)"><PalmLeaves angles={[-78, -55, -32, -10]} len={105} className="loading-palm loading-palm-3" /></g>
-        {/* 점선 비행 경로와 비행기 */}
-        <path id="ld-route" d="M52 226 Q96 176 180 156 T346 118" fill="none" stroke="#fff" strokeWidth="1.8" strokeDasharray="6 6" opacity="0.9" />
-        <path d="M52 218 c-6 0-9 4-9 8 c0 6 9 14 9 14 s9-8 9-14 c0-4-3-8-9-8Z" fill="#fff" />
-        <circle cx="52" cy="226" r="3.2" fill="#2aa3e6" />
-        <g className="loading-plane">
-          <path d="M0 0 l-4 -6 h4 l9 7 l14 -1 q5 0 5 3 q0 3 -5 3 l-14 -1 l-9 7 h-4 l4 -6 l-11 -1 l-5 3 h-3 l2 -4 l-2 -4 h3 l5 3Z" fill="#fff" stroke="#9cc3e6" strokeWidth="0.8" transform="translate(-14 -4) scale(0.9)" />
-        </g>
       </svg>
 
       <div className="relative mt-9 flex flex-col items-center text-white drop-shadow-[0_1px_6px_rgba(0,70,140,0.45)]">
@@ -142,7 +135,11 @@ export function PageLoading() {
 
       {/* 유리 카드: 회전 링과 안내 문구 */}
       <div className="loading-glass relative mt-[9.5rem] flex w-[84%] flex-col items-center gap-4 rounded-[1.75rem] px-6 py-6 text-center text-white">
-        <span className="loading-ring" aria-hidden />
+        <span className="loading-script flex text-4xl leading-none" aria-label="Håfa Adai">
+          {Array.from("Håfa Adai").map((ch, i) => (
+            <span key={i} aria-hidden className="loading-letter" style={{ animationDelay: `${i * 0.09}s` }}>{ch === " " ? "\u00a0" : ch}</span>
+          ))}
+        </span>
         <p className="text-lg font-medium leading-snug drop-shadow-[0_1px_4px_rgba(0,70,140,0.5)]">
           <span className="ld-t ld-ko">데이터를 로딩 중입니다.<br />잠시만 기다려 주세요.</span>
           <span className="ld-t ld-en">Loading data.<br />Just a moment.</span>
