@@ -1,0 +1,139 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { toGuamLocal } from "@/domain/time/guam-time";
+import { ServiceTime } from "./service-time";
+
+export interface TimetableTab {
+  label: string;
+  runsToday: boolean | null;
+  exceptions: string | null;
+  trips: (number | null)[][];
+}
+
+const LAST_BUS_COLOR = "#7b2d9e";
+
+/**
+ * 운행 요일별 시간표.
+ * 정류장(행, 노선을 따라 세로 타임라인) × 운행편(열). 공식 인쇄물 디자인을 옮기지 않고 앱 고유 스타일로 그린다.
+ * - 탭 안에서 한 번도 서지 않는 정류장 행은 숨긴다.
+ * - 오늘 운행하는 탭이면 다음 출발 편 열을 강조한다.
+ */
+export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = false }: {
+  tabs: TimetableTab[];
+  /** 노선 정차 순서대로: 표시 번호(현장 정류장 번호 등)와 이름 */
+  stops: { badge: string; name: string }[];
+  color: string;
+  /** 막차를 보라색으로 구분 (운영사 자료에서 막차 경로가 다른 노선) */
+  lastBusPurple?: boolean;
+  labels: { stop: string; trip: string; runsToday: string; notToday: string; exceptions: string; nextDay: string; next: string; lastBus: string; noStop: string };
+}) {
+  const [active, setActive] = useState(() => Math.max(0, tabs.findIndex((t) => t.runsToday)));
+  const [nowMin, setNowMin] = useState<number | null>(null);
+  useEffect(() => {
+    const tick = () => setNowMin(toGuamLocal(new Date()).minutes);
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
+  }, []);
+
+  const tab = tabs[active];
+  if (!tab) return null;
+  const rows = stops.map((s, i) => ({ ...s, i })).filter(({ i }) => tab.trips.some((t) => t[i] !== null));
+  const first = (t: (number | null)[]) => t.find((m) => m !== null) ?? Infinity;
+  const nextTrip = tab.runsToday && nowMin !== null ? tab.trips.findIndex((t) => first(t) >= nowMin) : -1;
+  const lastIdx = tab.trips.length - 1;
+  const lastColor = lastBusPurple ? LAST_BUS_COLOR : color;
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        {tabs.length > 1 && (
+          <div role="tablist" className="inline-flex rounded-full bg-slate-100 p-1">
+            {tabs.map((t, i) => (
+              <button
+                key={i}
+                role="tab"
+                type="button"
+                aria-selected={i === active}
+                onClick={() => setActive(i)}
+                className={`min-h-9 rounded-full px-4 text-sm font-semibold transition ${i === active ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+              >
+                {t.label}
+                {t.runsToday && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} aria-label={labels.runsToday} />}
+              </button>
+            ))}
+          </div>
+        )}
+        {tab.runsToday !== null && (
+          <span className={`text-xs ${tab.runsToday ? "font-medium text-slate-700" : "text-slate-500"}`}>
+            {tab.runsToday ? `● ${labels.runsToday}` : labels.notToday}
+          </span>
+        )}
+      </div>
+      {tab.exceptions && <p className="text-xs text-amber-800">{labels.exceptions}: {tab.exceptions}</p>}
+
+      <div role="tabpanel" className="overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+        <table className="min-w-full border-separate border-spacing-0 text-sm tabular-nums">
+          <thead>
+            <tr>
+              <th scope="col" className="sticky left-0 z-[1] border-b border-slate-200 bg-white px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-slate-500">
+                {labels.stop}
+              </th>
+              {tab.trips.map((_, ti) => {
+                const isNext = ti === nextTrip;
+                const isLast = ti === lastIdx && tab.trips.length > 1;
+                return (
+                  <th key={ti} scope="col" className="border-b border-slate-200 px-2 py-2 text-center text-xs font-medium text-slate-500"
+                    style={isNext ? { background: `${color}1a` } : undefined}>
+                    <span className="block">{labels.trip.replace("{n}", String(ti + 1))}</span>
+                    {isNext ? (
+                      <span className="mt-0.5 inline-block rounded-full px-1.5 text-[10px] font-bold text-white" style={{ background: color }}>{labels.next}</span>
+                    ) : isLast ? (
+                      <span className="mt-0.5 inline-block rounded-full border px-1.5 text-[10px] font-bold" style={{ color: lastColor, borderColor: lastColor }}>{labels.lastBus}</span>
+                    ) : null}
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ badge, name, i }, ri) => (
+              <tr key={i} className="group">
+                <th scope="row" className="sticky left-0 z-[1] whitespace-nowrap bg-white py-0 pl-3 pr-3 text-left font-medium text-slate-800 group-hover:bg-slate-50">
+                  <span className="flex items-center gap-2">
+                    {/* 노선 타임라인: 세로선 + 정류장 점 */}
+                    <span aria-hidden className="relative flex h-9 w-3 shrink-0 items-center justify-center">
+                      <span className="absolute w-0.5" style={{ background: color, top: ri === 0 ? "50%" : 0, bottom: ri === rows.length - 1 ? "50%" : 0 }} />
+                      <span className="relative h-2.5 w-2.5 rounded-full border-2 bg-white" style={{ borderColor: color }} />
+                    </span>
+                    <span className="w-6 text-right text-[11px] font-semibold text-slate-400">{badge}</span>
+                    {name}
+                  </span>
+                </th>
+                {tab.trips.map((t, ti) => {
+                  const m = t[i];
+                  const isNext = ti === nextTrip;
+                  const isLast = ti === lastIdx && tab.trips.length > 1;
+                  const ends = m !== null && t.slice(i + 1).every((x) => x === null);
+                  return (
+                    <td key={ti} className="px-2 text-center group-hover:bg-slate-50"
+                      style={isNext ? { background: `${color}12` } : undefined}>
+                      {m === null ? (
+                        <span className="text-slate-300" aria-label={labels.noStop}>·</span>
+                      ) : (
+                        <span className={ends || ri === 0 ? "font-semibold" : "text-slate-700"} style={isLast ? { color: lastColor } : undefined}>
+                          <ServiceTime minutes={m} nextDayLabel={labels.nextDay} />
+                        </span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}

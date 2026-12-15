@@ -1,0 +1,26 @@
+-- 같은 정류장이 한 방향에 두 번 나오는 순환 노선(예: 출발·종점)을 구분하려고 정차 id를 변경 내용에 넣는다
+create or replace function trg_route_stop_notice() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  v_dir uuid; v_stop uuid; v_shuttle uuid; v_route text; v_dirname text; v_stopname text;
+begin
+  if tg_op = 'UPDATE' and old.stop_id = new.stop_id and old.sequence = new.sequence
+     and old.boarding_allowed = new.boarding_allowed and old.alighting_allowed = new.alighting_allowed then
+    return null;
+  end if;
+  v_dir  := case when tg_op = 'DELETE' then old.direction_id else new.direction_id end;
+  v_stop := case when tg_op = 'DELETE' then old.stop_id else new.stop_id end;
+  select rt.shuttle_id, rt.name, d.name into v_shuttle, v_route, v_dirname
+    from route_direction d join route rt on rt.id = d.route_id where d.id = v_dir;
+  if v_shuttle is null or not shuttle_is_live(v_shuttle) then return null; end if;
+  select name into v_stopname from stop where id = v_stop;
+  perform suggest_notice(v_shuttle, 'ROUTE_CHANGED', jsonb_build_object(
+    'entity', 'route_stop', 'action', tg_op, 'id', case when tg_op = 'DELETE' then old.id else new.id end,
+    'route', v_route, 'direction', v_dirname, 'stop', v_stopname,
+    'seq_from', case when tg_op <> 'INSERT' then old.sequence end,
+    'seq_to',   case when tg_op <> 'DELETE' then new.sequence end,
+    'boarding_from', case when tg_op = 'UPDATE' then old.boarding_allowed end, 'boarding_to', case when tg_op <> 'DELETE' then new.boarding_allowed end,
+    'alighting_from', case when tg_op = 'UPDATE' then old.alighting_allowed end, 'alighting_to', case when tg_op <> 'DELETE' then new.alighting_allowed end));
+  return null;
+end;
+$$;

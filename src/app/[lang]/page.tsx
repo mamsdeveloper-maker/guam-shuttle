@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getDictionary } from "./dictionaries";
+import { hasLocale } from "@/i18n/config";
+import { getHomeData } from "@/lib/data/home";
+import { displayModeFor } from "@/domain/verification/visibility";
+
+/** UI-001 HOME (FR-001). 경로 검색(FR-002)은 Phase 2. */
+export default async function HomePage({ params }: PageProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const [dict, data] = await Promise.all([getDictionary(lang), getHomeData(lang)]);
+  const dateFmt = new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeZone: "Pacific/Guam" });
+
+  return (
+    <div className="flex flex-col gap-6">
+      <section className="rounded-2xl bg-teal-700 p-5 text-white shadow-sm">
+        <h1 className="text-2xl font-bold">{dict.home.heroTitle}</h1>
+        <p className="mt-1 text-teal-50">{dict.home.heroSubtitle}</p>
+        <Link href={`/${lang}/plan`} className="mt-4 flex min-h-12 items-center justify-between rounded-lg bg-white px-4 py-3 font-semibold text-teal-800 hover:bg-teal-50">
+          {dict.home.planCta}
+          <span aria-hidden>›</span>
+        </Link>
+        <p className="mt-2 text-sm text-teal-100">{dict.home.planHint}</p>
+      </section>
+
+      {!data.connected && (
+        <p role="status" className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          {dict.status.dataNotConnected}
+        </p>
+      )}
+
+      <section aria-labelledby="shuttles-heading">
+        <h2 id="shuttles-heading" className="mb-3 text-lg font-semibold">{dict.home.shuttles}</h2>
+        {data.connected && data.shuttles.length > 0 ? (
+          <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2">
+            {data.shuttles.map((s) => {
+              const mode = displayModeFor("stop", s.verificationStatus);
+              return (
+                <li key={s.id} className="flex">
+                  <Link href={`/${lang}/shuttles/${encodeURIComponent(s.code)}`} className={`flex min-h-28 w-full items-center gap-3 rounded-xl border bg-white p-4 hover:border-teal-400 border-slate-200`}>
+                  <span aria-hidden className="h-8 w-2 rounded-full" style={{ background: s.colorHex ?? "#94a3b8" }} />
+                  <div className="flex-1">
+                    <p className="font-semibold">{s.name}</p>
+                    {s.jcbFree && <span className="mt-1.5 inline-flex items-center gap-1 rounded-full border-2 border-red-600 bg-white px-3 py-1 text-sm font-bold leading-none text-red-700"><span aria-hidden className="inline-block -translate-y-[2px] leading-none">💳</span>{dict.home.jcbFree}</span>}
+                    {s.verifiedAt && (
+                      <p className="text-xs text-slate-500">{dict.home.lastChecked}: {dateFmt.format(new Date(s.verifiedAt))}</p>
+                    )}
+                  </div>
+                  {mode === "UNVERIFIED_BADGE" && (
+                    <span className="rounded bg-amber-100 px-2 py-1 text-xs text-amber-800">{dict.status.unverified}</span>
+                  )}
+                  <span aria-hidden className="text-slate-400">›</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="text-sm text-slate-500">{dict.home.noShuttles}</p>
+        )}
+      </section>
+
+      <section aria-labelledby="notices-heading">
+        <h2 id="notices-heading" className="mb-3 text-lg font-semibold">{dict.home.notices}</h2>
+        {data.connected && data.notices.length > 0 ? (
+          <ul className="flex flex-col gap-2">
+            {data.notices.map((n) => (
+              <li key={n.id} className="rounded-lg border border-slate-200 bg-white p-3">
+                <p className="font-medium">{n.title}</p>
+                <p className="text-xs text-slate-500">{dateFmt.format(new Date(n.publishAt))}</p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-slate-500">{dict.home.noNotices}</p>
+        )}
+      </section>
+    </div>
+  );
+}
