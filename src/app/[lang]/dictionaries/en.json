@@ -84,6 +84,7 @@
     "nextTrip": "Next",
     "lastBus": "Last",
     "noStop": "No stop",
+    "busHere": "Bus is here now",
     "source": "Source",
     "checkedOn": "checked {date}",
     "disclaimer": "This is not an official app of the shuttle operators and is not affiliated with them. Timetables and routes are compiled from information the operators have made public and redrawn by us. Service may change due to traffic, weather or events, so please also check on-site notices before boarding.",

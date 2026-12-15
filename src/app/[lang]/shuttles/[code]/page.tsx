@@ -183,6 +183,7 @@ function Direction({ direction: d, lang, dict, color, schematic }: { direction: 
               next: dict.shuttle.nextTrip,
               lastBus: dict.shuttle.lastBus,
               noStop: dict.shuttle.noStop,
+              busHere: dict.shuttle.busHere,
             }}
           />
           <p className="text-xs text-slate-500">{dict.shuttle.timesNote}</p>

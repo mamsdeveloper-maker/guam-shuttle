@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toGuamLocal } from "@/domain/time/guam-time";
+import { locateBuses } from "@/domain/timetable/bus-position";
 import { ServiceTime } from "./service-time";
 
 export interface TimetableTab {
@@ -26,7 +27,7 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
   color: string;
   /** 막차를 보라색으로 구분 (운영사 자료에서 막차 경로가 다른 노선) */
   lastBusPurple?: boolean;
-  labels: { stop: string; trip: string; runsToday: string; notToday: string; exceptions: string; nextDay: string; next: string; lastBus: string; noStop: string };
+  labels: { stop: string; trip: string; runsToday: string; notToday: string; exceptions: string; nextDay: string; next: string; lastBus: string; noStop: string; busHere: string };
 }) {
   const [active, setActive] = useState(() => Math.max(0, tabs.findIndex((t) => t.runsToday)));
   const [nowMin, setNowMin] = useState<number | null>(null);
@@ -58,6 +59,17 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
   const first = (t: (number | null)[]) => t.find((m) => m !== null) ?? Infinity;
   const nextTrip = tab.runsToday && nowMin !== null ? tab.trips.findIndex((t) => first(t) >= nowMin) : -1;
   const lastIdx = tab.trips.length - 1;
+  // 지금 운행 중인 버스: 정차 중이면 그 정류장 행(at), 이동 중이면 출발한 정류장 행의 아래 구간(after)에 🚌 표시
+  const busAt = new Map<number, "at" | "after">();
+  const busCols = new Set<number>();
+  if (tab.runsToday && nowMin !== null) {
+    for (const b of locateBuses(tab.trips, nowMin)) {
+      busCols.add(b.trip);
+      let r = -1;
+      rows.forEach((row, ri) => { if (row.i <= b.from) r = ri; });
+      if (r >= 0) busAt.set(r, b.atStop !== null && rows[r].i === b.atStop ? "at" : "after");
+    }
+  }
   const lastColor = lastBusPurple ? LAST_BUS_COLOR : color;
 
   return (
@@ -122,6 +134,16 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
                     <span aria-hidden className="relative flex min-h-9 w-3 shrink-0 items-center justify-center">
                       <span className="absolute w-0.5" style={{ background: color, top: ri === 0 ? "50%" : 0, bottom: ri === rows.length - 1 ? "50%" : 0 }} />
                       <span className="relative h-2.5 w-2.5 rounded-full border-2 bg-white" style={{ borderColor: color }} />
+                      {busAt.get(ri) && (
+                        <span
+                          className="absolute left-1/2 z-[2] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white text-[15px] leading-none shadow ring-2"
+                          style={{ top: busAt.get(ri) === "at" ? "50%" : "calc(100% - 9px)", ["--tw-ring-color" as string]: color }}
+                          role="img"
+                          aria-label={labels.busHere}
+                        >
+                          🚌
+                        </span>
+                      )}
                     </span>
                     <span className="flex items-center py-1">
                       <span className="mr-1 w-5 shrink-0 text-right text-[11px] font-semibold text-slate-400 sm:mr-2 sm:w-6">{badge}</span>

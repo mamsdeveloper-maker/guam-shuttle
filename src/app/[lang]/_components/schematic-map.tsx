@@ -330,8 +330,13 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
         const pos = leg ? cut(leg.pts, bus.p).end : (() => { const p = sc.stops[stops[bus.from].code]; return [p?.x ?? 0, p?.y ?? 0] as Pt; })();
         return (
           <g key={`bus${bus.trip}`} style={{ transform: `translate(${pos[0]}px, ${pos[1]}px)`, transition: `transform ${animMs}ms linear` }}>
-            <circle r={34} fill="#fff" stroke={c} strokeWidth={5} />
-            <text y={14} textAnchor="middle" fontSize={40} className={bus.atStop === null ? "animate-bus-bob" : ""}>🚌</text>
+            {/* 모바일에서 도식이 축소돼도 보이도록 크게 그리고, 퍼지는 고리로 눈에 띄게 한다 */}
+            <circle r={62} fill="none" stroke={c} strokeWidth={6} opacity={0.5}>
+              <animate attributeName="r" values="62;100;62" dur="2s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.55;0;0.55" dur="2s" repeatCount="indefinite" />
+            </circle>
+            <circle r={62} fill="#fff" stroke={c} strokeWidth={9} />
+            <text y={26} textAnchor="middle" fontSize={72} className={bus.atStop === null ? "animate-bus-bob" : ""}>🚌</text>
           </g>
         );
       })}
