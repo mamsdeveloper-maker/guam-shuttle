@@ -30,7 +30,7 @@ async function Plan({ params, searchParams }: { params: Promise<{ lang: string }
   return (
     <div className="flex flex-col gap-4">
       <Link href={`/${lang}`} className="text-sm text-teal-700">{dict.common.back}</Link>
-      <header>
+      <header className="page-hero">
         <h1 className="text-2xl font-bold">{dict.plan.title}</h1>
         <p className="mt-1 text-sm text-slate-600">{dict.plan.subtitle}</p>
       </header>

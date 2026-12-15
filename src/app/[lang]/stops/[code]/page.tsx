@@ -30,7 +30,7 @@ async function StopDetail({ params }: { params: Promise<{ lang: string; code: st
   return (
     <div className="flex flex-col gap-6">
       <Link href={`/${lang}`} className="text-sm text-teal-700">{dict.common.back}</Link>
-      <header className="flex flex-col gap-1">
+      <header className="page-hero flex flex-col gap-1">
         <div className="flex items-start gap-2">
           <h1 className="flex-1 text-2xl font-bold">{stop.name}</h1>
           {stop.unverified && <UnverifiedBadge label={dict.common.unverified} />}
@@ -43,7 +43,7 @@ async function StopDetail({ params }: { params: Promise<{ lang: string; code: st
         <h2 id="points-heading" className="text-lg font-semibold">{dict.stop.points}</h2>
         {stop.points.length === 0 && <p className="text-sm text-slate-500">{dict.stop.noPoints}</p>}
         {stop.points.map((p) => (
-          <article key={p.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <article key={p.id} className="soft-card overflow-hidden">
             {p.photos.length > 0 ? (
               <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto">
                 {p.photos.map((ph, i) => (
@@ -91,7 +91,7 @@ async function StopDetail({ params }: { params: Promise<{ lang: string; code: st
       <section aria-labelledby="services-heading" className="flex flex-col gap-3">
         <h2 id="services-heading" className="text-lg font-semibold">{dict.stop.services}</h2>
         {stop.services.map((s, i) => (
-          <article key={i} className="rounded-xl border border-slate-200 bg-white p-4">
+          <article key={i} className="soft-card p-4">
             <Link href={`/${lang}/shuttles/${encodeURIComponent(s.shuttleCode)}`} className="flex min-h-11 items-center gap-2">
               <span aria-hidden className="h-6 w-1.5 rounded-full" style={{ background: s.colorHex ?? "#94a3b8" }} />
               <span className="font-semibold text-teal-800 underline-offset-2 hover:underline">{s.shuttleName}</span>

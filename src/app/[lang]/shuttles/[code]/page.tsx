@@ -31,7 +31,7 @@ async function ShuttleDetail({ params }: { params: Promise<{ lang: string; code:
   return (
     <div className="flex flex-col gap-6">
       <Link href={`/${lang}`} className="text-sm text-teal-700">{dict.common.back}</Link>
-      <header className="flex items-center gap-3">
+      <header className="page-hero flex items-center gap-3">
         <span aria-hidden className="h-10 w-2 rounded-full" style={{ background: shuttle.colorHex ?? "#94a3b8" }} />
         <div className="flex-1">
           <h1 className="text-2xl font-bold">{shuttle.name}</h1>
@@ -114,7 +114,7 @@ function Direction({ direction: d, lang, dict, color, schematic }: { direction: 
     return contiguous ? `${dict.weekdays[sorted[0]]}~${dict.weekdays[sorted.at(-1)!]}` : sorted.map((w) => dict.weekdays[w]).join("·");
   };
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-4">
+    <article className="soft-card p-4">
       <h3 className="font-semibold">{d.name}{d.headsign && <span className="font-normal text-slate-500"> → {d.headsign}</span>}</h3>
 
       {d.stops.length > 1 && (schematic || d.stops.every((s) => s.lat !== null && s.lng !== null)) ? (
