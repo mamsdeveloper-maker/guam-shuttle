@@ -40,7 +40,7 @@ export function ItineraryTimeline({ steps, nameOf, placeName, labels, nextDayLab
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="text-base font-bold">{labels.summary}</h2>
         {shuttles.map((s) => (
-          <span key={s.code} className="rounded-full px-2 py-0.5 text-xs font-medium text-white" style={{ background: s.color ?? FALLBACK }}>{s.name}</span>
+          <span key={s.code} className="rounded-full px-2 py-0.5 text-xs font-semibold text-slate-800" style={{ background: `${s.color ?? FALLBACK}2e`, boxShadow: `inset 0 0 0 1.5px ${s.color ?? FALLBACK}88` }}>{s.name}</span>
         ))}
       </div>
       <p className="mb-3 text-xs text-slate-500">{labels.summaryHint}</p>
@@ -62,11 +62,11 @@ export function ItineraryTimeline({ steps, nameOf, placeName, labels, nextDayLab
                     )}
                   </div>
                   <div className="relative flex justify-center">
-                    <span aria-hidden className={`mt-1.5 rounded-full ${place ? "h-4 w-4 bg-teal-700 ring-4 ring-teal-100" : "h-3 w-3 border-2 border-slate-400 bg-white"}`} />
+                    <span aria-hidden className={`mt-1.5 rounded-full ${place ? "h-4 w-4 bg-teal-400 ring-4 ring-teal-100" : "h-3 w-3 border-2 border-slate-400 bg-white"}`} />
                   </div>
                   <div className="pb-1 pt-0.5">
                     <p className={`text-sm ${place ? "font-bold" : "text-slate-700"}`}>
-                      {place && <span className="mr-1.5 rounded bg-teal-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">{labels.placeN.replace("{n}", String(it.placeIdx! + 1))}</span>}
+                      {place && <span className="mr-1.5 rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-800">{labels.placeN.replace("{n}", String(it.placeIdx! + 1))}</span>}
                       {nameOf.get(it.stopId) ?? it.stopId}
                     </p>
                     {place && !(nameOf.get(it.stopId) ?? "").startsWith(placeName(it.placeIdx!)) && <p className="text-xs text-slate-500">{placeName(it.placeIdx!)}</p>}

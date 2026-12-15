@@ -100,13 +100,13 @@ export function StepMap({ journey, date, nameOf, placeKey, placeStops, labels }:
           const on = i === Math.min(sel, tabs.length - 1);
           return (
             <button key={t} type="button" onClick={() => setSel(i)} aria-pressed={on}
-              className={`min-h-8 rounded-full px-3 font-medium ${on ? "bg-slate-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
+              className={`min-h-8 rounded-full px-3 font-medium ${on ? "bg-teal-100 font-bold text-teal-800 ring-1 ring-teal-300" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`}
               style={on && s ? { background: s.color ?? FALLBACK } : undefined}>
               {s ? s.name : labels.allRoute}
             </button>
           );
         })}
-        {tabs.length === 1 && <span className="rounded-full px-2 py-0.5 text-white" style={{ background: view.color }}>{shuttles[0].name}</span>}
+        {tabs.length === 1 && <span className="rounded-full px-2 py-0.5 font-semibold text-slate-800" style={{ background: `${view.color}2e`, boxShadow: `inset 0 0 0 1.5px ${view.color}88` }}>{shuttles[0].name}</span>}
         {hasWalk && <span className="inline-flex items-center gap-1 font-medium text-cyan-800"><span aria-hidden className="inline-block w-6 border-t-[3px] border-dotted border-cyan-700" />{labels.walkLegend}</span>}
       </div>
       <SchematicMap schematic={view.sc} stops={view.stops} buses={NO_BUSES} trips={[]} lastTrips={NO_LAST} color={view.color} animMs={0} overlay={view.overlay} zoomLabels={labels} />

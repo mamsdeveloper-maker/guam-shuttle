@@ -138,7 +138,7 @@ export function PlanBuilder({ lang, data, today, nowMin, labels, nextDayLabel }:
         <ol className="flex flex-col gap-2">
           {places.map((p, i) => (
             <li key={i} className="flex flex-wrap items-center gap-2">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-bold text-white">{i + 1}</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-800 ring-2 ring-teal-300">{i + 1}</span>
               <select value={p} onChange={(e) => setPlace(i, e.target.value)} aria-label={`${labels.place} ${i + 1}`}
                 className="min-h-10 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-sm">
                 <option value="">{labels.choose}</option>

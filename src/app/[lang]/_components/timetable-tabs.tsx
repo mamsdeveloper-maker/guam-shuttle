@@ -122,7 +122,7 @@ export function TimetableTabs({ tabs, stops, labels, color, lastBusPurple = fals
                     style={isNext ? { background: `${color}1a` } : undefined}>
                     <span className="block">{labels.trip.replace("{n}", String(ti + 1))}</span>
                     {isNext ? (
-                      <span className="mt-0.5 inline-block rounded-full px-1.5 text-[10px] font-bold text-white" style={{ background: color }}>{labels.next}</span>
+                      <span className="mt-0.5 inline-block rounded-full px-1.5 text-[10px] font-bold text-slate-800" style={{ background: `${color}33`, boxShadow: `inset 0 0 0 1px ${color}88` }}>{labels.next}</span>
                     ) : isLast ? (
                       <span className="mt-0.5 inline-block rounded-full border px-1.5 text-[10px] font-bold" style={{ color: lastColor, borderColor: lastColor }}>{labels.lastBus}</span>
                     ) : null}

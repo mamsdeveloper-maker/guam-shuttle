@@ -130,11 +130,11 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
       </h4>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {!sim && groups.length > 1 && (
-          <div role="group" className="flex overflow-hidden rounded-md border border-teal-300 text-xs">
+          <div role="group" className="flex gap-1 rounded-full bg-sky-100 p-1 text-xs">
             {groups.map((g, i) => (
               <button key={i} type="button" aria-pressed={i === groupIdx}
                 onClick={() => { setGroupIdx(i); setPick(0); }}
-                className={`min-h-9 px-3 ${i === groupIdx ? "bg-teal-700 font-semibold text-white" : "bg-white text-teal-800 hover:bg-teal-50"}`}>
+                className={`min-h-8 rounded-full px-4 transition ${i === groupIdx ? "bg-white font-bold text-teal-800 shadow-sm ring-1 ring-teal-300" : "text-sky-900/70 hover:bg-white/60"}`}>
                 {groupLabels[i] ?? i + 1}
               </button>
             ))}
@@ -145,7 +145,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
             value={pick}
             onChange={(e) => setPick(Number(e.target.value))}
             aria-label={labels.play}
-            className="min-h-9 rounded-md border border-teal-300 bg-white px-2 text-xs"
+            className="min-h-9 rounded-xl border border-teal-200 bg-white px-2 text-xs"
           >
             {pool.map((t, i) => (
               <option key={i} value={i}>
@@ -157,7 +157,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
         <button
           type="button"
           onClick={() => (sim ? setSim(null) : startSim())}
-          className="min-h-9 rounded-md border border-teal-300 bg-white px-3 text-xs font-medium text-teal-800 hover:bg-teal-50"
+          className="min-h-9 rounded-xl border border-teal-200 bg-white px-3 text-xs font-medium text-teal-800 hover:bg-teal-50"
         >
           {sim ? labels.stop : labels.play}
         </button>
