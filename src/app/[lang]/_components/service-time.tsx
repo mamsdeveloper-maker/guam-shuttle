@@ -83,12 +83,51 @@ export function PageLoading() {
         <g fill="#9bb5c9" opacity="0.7">
           {[0, 1, 2, 3, 4].map((i) => <rect key={i} x="295" y={173 + i * 8} width="16" height="1.6" />)}
         </g>
+        {/* 바다: 밀려오는 파도 결과 반짝이는 햇빛 */}
+        <g fill="none" strokeLinecap="round">
+          <path style={{ ["--wl" as string]: "-40px" }} className="loading-wave" d="M-80 226 q10-3 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#fff" strokeWidth="1" opacity="0.55" />
+          <path style={{ ["--wl" as string]: "-56px" }} className="loading-wave loading-wave-2" d="M-80 252 q14-5 28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0 t28 0" stroke="#fff" strokeWidth="1.4" opacity="0.5" />
+          <path style={{ ["--wl" as string]: "-72px" }} className="loading-wave loading-wave-3" d="M-80 288 q18-7 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0" stroke="#fff" strokeWidth="1.8" opacity="0.45" />
+          <path style={{ ["--wl" as string]: "-88px" }} className="loading-wave loading-wave-2" d="M-80 336 q22-9 44-0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" stroke="#e9fffb" strokeWidth="2.2" opacity="0.4" />
+          <path style={{ ["--wl" as string]: "-104px" }} className="loading-wave loading-wave-3" d="M-80 392 q26-11 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0" stroke="#e9fffb" strokeWidth="2.6" opacity="0.35" />
+        </g>
+        <g fill="#fff">
+          {[[92, 236, 0], [150, 246, 0.6], [214, 230, 1.1], [276, 244, 0.3], [330, 236, 1.5], [120, 272, 0.9], [236, 268, 0.2], [300, 280, 1.3], [70, 302, 0.7], [182, 296, 1.7], [350, 318, 0.4]].map(([x, y, d]) => (
+            <path key={`${x}-${y}`} className="loading-sparkle" style={{ animationDelay: `${d}s`, transformOrigin: `${x}px ${y}px` }} d={`M${x} ${y - 5} L${x + 1.4} ${y - 1.4} L${x + 5} ${y} L${x + 1.4} ${y + 1.4} L${x} ${y + 5} L${x - 1.4} ${y + 1.4} L${x - 5} ${y} L${x - 1.4} ${y - 1.4}Z`} />
+          ))}
+        </g>
+        {/* 수평선을 지나는 돛단배 */}
+        <g className="loading-sailboat">
+          <g className="loading-bob">
+            <path d="M0 0 L0 -17 L11 -2Z" fill="#fff" />
+            <path d="M-2 0 H14 L11 4 H1Z" fill="#8a5a33" />
+          </g>
+        </g>
+        {/* 하늘을 나는 갈매기 */}
+        <g className="loading-gull" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 0 q5-6 10 0 q5-6 10 0">
+            <animate attributeName="d" dur="0.9s" repeatCount="indefinite" values="M0 0 q5-6 10 0 q5-6 10 0;M0 0 q5 2 10 0 q5 2 10 0;M0 0 q5-6 10 0 q5-6 10 0" />
+          </path>
+        </g>
+        <g className="loading-gull loading-gull-2" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M0 0 q4-5 8 0 q4-5 8 0">
+            <animate attributeName="d" dur="0.75s" repeatCount="indefinite" values="M0 0 q4-5 8 0 q4-5 8 0;M0 0 q4 2 8 0 q4 2 8 0;M0 0 q4-5 8 0 q4-5 8 0" />
+          </path>
+        </g>
+        {/* 떨어지는 히비스커스 꽃잎 */}
+        {[[70, 0], [160, 2.2], [250, 4.4], [330, 1.1]].map(([x, d]) => (
+          <g key={x} className="loading-petal" style={{ animationDelay: `${d}s`, left: 0 }} transform={`translate(${x} 0)`}>
+            <g className="loading-petal-inner">
+              <path d="M0 0 C-5 -3 -6 -10 0 -12 C6 -10 5 -3 0 0Z" fill="#ff8aa0" opacity="0.9" />
+            </g>
+          </g>
+        ))}
         {/* 오른쪽 위·아래 야자수 */}
         <g transform="translate(410 -14)"><PalmLeaves angles={[188, 168, 148, 128, 108, 90]} len={175} className="loading-palm" /></g>
         <g transform="translate(410 452)"><PalmLeaves angles={[-195, -168, -142, -116]} len={120} className="loading-palm loading-palm-2" /></g>
         <g transform="translate(-10 458)"><PalmLeaves angles={[-78, -55, -32, -10]} len={105} className="loading-palm loading-palm-3" /></g>
         {/* 점선 비행 경로와 비행기 */}
-        <path id="ld-route" d="M52 232 Q110 196 200 204 T330 214" fill="none" stroke="#fff" strokeWidth="1.8" strokeDasharray="6 6" opacity="0.9" />
+        <path id="ld-route" d="M52 226 Q96 176 180 156 T346 118" fill="none" stroke="#fff" strokeWidth="1.8" strokeDasharray="6 6" opacity="0.9" />
         <path d="M52 218 c-6 0-9 4-9 8 c0 6 9 14 9 14 s9-8 9-14 c0-4-3-8-9-8Z" fill="#fff" />
         <circle cx="52" cy="226" r="3.2" fill="#2aa3e6" />
         <g className="loading-plane">

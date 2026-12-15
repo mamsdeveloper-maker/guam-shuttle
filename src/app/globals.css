@@ -37,7 +37,7 @@ body {
   mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
   animation: loading-spin 1.1s linear infinite;
 }
-.loading-plane { offset-path: path("M52 232 Q110 196 200 204 T330 214"); animation: loading-fly 5.5s ease-in-out infinite; }
+.loading-plane { offset-path: path("M52 226 Q96 176 180 156 T346 118"); animation: loading-fly 5.5s ease-in-out infinite; }
 .loading-palm { animation: loading-sway 3.2s ease-in-out infinite; }
 .loading-palm-2 { animation-duration: 3.8s; animation-delay: -1s; }
 .loading-palm-3 { animation-duration: 4.2s; animation-delay: -2s; }
@@ -45,12 +45,33 @@ body {
 .loading-cloud-2 { animation-duration: 30s; }
 .loading-cloud-3 { animation-duration: 36s; }
 .loading-flower { animation: loading-sway 3.4s ease-in-out infinite; transform-origin: 30% 80%; }
+.loading-wave { animation: loading-wave 6s linear infinite; }
+.loading-wave-2 { animation-duration: 9s; animation-direction: reverse; }
+.loading-wave-3 { animation-duration: 12s; }
+.loading-sparkle { animation: loading-twinkle 2.2s ease-in-out infinite; opacity: 0; }
+.loading-sailboat { transform: translate(-40px, 222px); animation: loading-sailby 16s linear infinite; }
+.loading-bob { animation: loading-bob 1.6s ease-in-out infinite; }
+.loading-gull { animation: loading-gull 11s linear infinite; }
+.loading-gull-2 { animation-duration: 15s; animation-delay: -6s; }
+.loading-petal { animation: loading-petal-fall 11s linear infinite; }
+.loading-petal-inner { animation: loading-petal-spin 3.2s ease-in-out infinite; }
+@keyframes loading-wave { from { transform: translateX(0); } to { transform: translateX(var(--wl, -40px)); } }
+@keyframes loading-twinkle { 0%, 100% { opacity: 0; transform: scale(0.3); } 50% { opacity: 0.95; transform: scale(1); } }
+@keyframes loading-sailby { from { transform: translate(-40px, 222px); } to { transform: translate(430px, 222px); } }
+@keyframes loading-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-1.8px) rotate(3deg); } }
+@keyframes loading-gull { from { transform: translate(-30px, 96px); } 50% { transform: translate(200px, 78px); } to { transform: translate(430px, 100px); } }
+@keyframes loading-petal-fall { from { translate: 0 -20px; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } to { translate: -30px 450px; opacity: 0; } }
+@keyframes loading-petal-spin { 0%, 100% { transform: rotate(-35deg) translateX(-6px); } 50% { transform: rotate(35deg) translateX(6px); } }
 @keyframes loading-spin { to { transform: rotate(360deg); } }
 @keyframes loading-fly { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
 @keyframes loading-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
-@keyframes loading-cloud { from { transform: translateX(-12px); } to { transform: translateX(22px); } }
+@keyframes loading-cloud { from { transform: translateX(-30px); } to { transform: translateX(60px); } }
 @media (prefers-reduced-motion: reduce) {
-  .loading-ring, .loading-palm, .loading-cloud, .loading-flower { animation: none; }
+  .loading-ring, .loading-palm, .loading-cloud, .loading-flower, .loading-wave, .loading-sparkle, .loading-sailboat, .loading-bob, .loading-gull, .loading-petal, .loading-petal-inner { animation: none; }
+  .loading-sparkle { opacity: 0.6; }
+  .loading-sailboat { transform: translate(200px, 222px); }
+  .loading-gull { transform: translate(120px, 90px); }
+  .loading-petal { display: none; }
   .loading-plane { animation: none; offset-distance: 50%; }
 }
 .ld-t { display: none; }
