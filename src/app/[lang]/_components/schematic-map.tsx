@@ -182,7 +182,7 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
     {zoomLabels && (
       <div className="absolute right-2 top-2 z-[1] flex flex-col gap-1 text-slate-700">
         {([["+", zoomLabels.zoomIn, () => zoomBy(1.5)], ["−", zoomLabels.zoomOut, () => zoomBy(1 / 1.5)], ["◎", zoomLabels.fitRoute, fitRoute], ["⤢", zoomLabels.resetView, () => setView(full)]] as [string, string, () => void][]).map(([sym, label, fn]) => (
-          <button key={label} type="button" onClick={fn} aria-label={label} title={label} className="flex h-9 w-9 items-center justify-center rounded-md bg-white/95 text-lg font-bold shadow ring-1 ring-slate-300 hover:bg-white">{sym}</button>
+          <button key={label} type="button" onClick={fn} aria-label={label} title={label} className="btn-icon">{sym}</button>
         ))}
       </div>
     )}

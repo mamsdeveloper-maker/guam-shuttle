@@ -145,3 +145,28 @@ h1, h2, h3, h4 {
   height: 14px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q10 0 20 7 T40 7 V14 H0Z' fill='%23f1fafc'/%3E%3C/svg%3E") repeat-x bottom / 40px 14px;
 }
+
+/* ---- 공용 UI 부품 (모양 수정은 여기서만) ---- */
+@layer components {
+  /* 입력창·드롭다운 */
+  .field {
+    @apply min-h-10 rounded-xl border border-teal-200 bg-white px-3 text-sm text-slate-800 shadow-sm;
+  }
+  .field:focus-visible { @apply outline-2 outline-offset-1 outline-teal-400; }
+  /* 흰 바탕 테두리 버튼 */
+  .btn-outline {
+    @apply inline-flex min-h-10 items-center justify-center gap-1 rounded-xl border border-teal-200 bg-white px-3 text-sm font-semibold text-teal-800 shadow-sm hover:bg-teal-50;
+  }
+  /* 연한 청록 알약 버튼(예시 불러오기 등) */
+  .btn-chip {
+    @apply inline-flex min-h-8 items-center rounded-full bg-teal-50 px-3 text-xs font-semibold text-teal-800 ring-1 ring-teal-200 hover:bg-teal-100;
+  }
+  /* 점선 추가 버튼 */
+  .btn-dashed {
+    @apply inline-flex min-h-10 w-fit items-center rounded-xl border border-dashed border-teal-300 px-3 text-sm font-medium text-teal-700 hover:bg-teal-50;
+  }
+  /* 아이콘 전용 둥근 버튼(지도 확대·축소 등) */
+  .btn-icon {
+    @apply flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-lg font-bold text-slate-700 shadow ring-1 ring-teal-200 hover:bg-white;
+  }
+}

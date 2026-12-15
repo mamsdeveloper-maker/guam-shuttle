@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import type { PlanStep } from "@/domain/planner/plan";
 import { buildTimeline } from "@/domain/planner/timeline";
+import { StatusPill } from "./status-pill";
 import { ServiceTime } from "./service-time";
 import { walkText } from "./walk-text";
 
@@ -40,7 +41,7 @@ export function ItineraryTimeline({ steps, nameOf, placeName, labels, nextDayLab
       <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
         <h2 className="text-base font-bold">{labels.summary}</h2>
         {shuttles.map((s) => (
-          <span key={s.code} className="rounded-full px-2 py-0.5 text-xs font-semibold text-slate-800" style={{ background: `${s.color ?? FALLBACK}2e`, boxShadow: `inset 0 0 0 1.5px ${s.color ?? FALLBACK}88` }}>{s.name}</span>
+          <StatusPill key={s.code} tone="accent" color={s.color ?? FALLBACK}>{s.name}</StatusPill>
         ))}
       </div>
       <p className="mb-3 text-xs text-slate-500">{labels.summaryHint}</p>

@@ -118,20 +118,20 @@ export function PlanBuilder({ lang, data, today, nowMin, labels, nextDayLabel }:
             {labels.date}
             <input type="date" value={data.date} min={today}
               onChange={(e) => e.target.value && router.push(`/${lang}/plan?date=${e.target.value}`)}
-              className="min-h-10 rounded-md border border-slate-300 px-2 text-sm" />
+              className="field" />
           </label>
           <label className="flex flex-col gap-1 text-xs font-medium text-slate-600">
             {labels.start}
             <input type="time" value={start} step={300} onChange={(e) => setStart(e.target.value)}
-              className="min-h-10 rounded-md border border-slate-300 px-2 text-sm" />
+              className="field" />
           </label>
         </div>
 
         {(hasExample("combo") || hasExample("last")) && (
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="text-slate-500">{labels.examples}</span>
-            {hasExample("combo") && <button type="button" onClick={() => example("combo")} className="min-h-8 rounded-full bg-slate-100 px-3 font-medium text-slate-700 hover:bg-slate-200">{labels.exampleCombo}</button>}
-            {hasExample("last") && <button type="button" onClick={() => example("last")} className="min-h-8 rounded-full bg-slate-100 px-3 font-medium text-slate-700 hover:bg-slate-200">{labels.exampleLast}</button>}
+            {hasExample("combo") && <button type="button" onClick={() => example("combo")} className="btn-chip">{labels.exampleCombo}</button>}
+            {hasExample("last") && <button type="button" onClick={() => example("last")} className="btn-chip">{labels.exampleLast}</button>}
           </div>
         )}
 
@@ -140,7 +140,7 @@ export function PlanBuilder({ lang, data, today, nowMin, labels, nextDayLabel }:
             <li key={i} className="flex flex-wrap items-center gap-2">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-800 ring-2 ring-teal-300">{i + 1}</span>
               <select value={p} onChange={(e) => setPlace(i, e.target.value)} aria-label={`${labels.place} ${i + 1}`}
-                className="min-h-10 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-sm">
+                className="field min-w-0 flex-1">
                 <option value="">{labels.choose}</option>
                 {placeList.map((pl) => <option key={pl.id} value={pl.id}>{pl.name}</option>)}
               </select>
@@ -148,7 +148,7 @@ export function PlanBuilder({ lang, data, today, nowMin, labels, nextDayLabel }:
                 <label className="flex items-center gap-1 text-xs text-slate-600">
                   {labels.stay}
                   <input type="number" min={0} max={600} step={10} value={stays[i]} onChange={(e) => setStay(i, Math.max(0, Number(e.target.value) || 0))}
-                    className="min-h-10 w-16 rounded-md border border-slate-300 px-2 text-sm" />
+                    className="field w-16" />
                   {labels.minutes}
                 </label>
               )}
@@ -158,7 +158,7 @@ export function PlanBuilder({ lang, data, today, nowMin, labels, nextDayLabel }:
             </li>
           ))}
         </ol>
-        <button type="button" onClick={add} className="min-h-10 w-fit rounded-md border border-dashed border-slate-300 px-3 text-sm text-slate-600 hover:border-teal-500 hover:text-teal-700">
+        <button type="button" onClick={add} className="btn-dashed">
           + {labels.addPlace}
         </button>
       </section>

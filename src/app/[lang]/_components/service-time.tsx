@@ -13,7 +13,7 @@ export function ServiceTime({ minutes, nextDayLabel }: { minutes: number | null;
 }
 
 export function UnverifiedBadge({ label }: { label: string }) {
-  return <span className="shrink-0 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">{label}</span>;
+  return <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-800 ring-1 ring-amber-300">{label}</span>;
 }
 
 /** 야자수 잎 하나: 줄기 끝(0,0)에서 각도 deg 방향으로 휘어 늘어지는 뾰족한 잎 모양 */

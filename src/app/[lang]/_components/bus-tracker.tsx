@@ -142,7 +142,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
             value={pick}
             onChange={(e) => setPick(Number(e.target.value))}
             aria-label={labels.play}
-            className="min-h-9 rounded-xl border border-teal-200 bg-white px-2 text-xs"
+            className="field min-h-9 text-xs"
           >
             {pool.map((t, i) => (
               <option key={i} value={i}>
@@ -154,7 +154,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
         <button
           type="button"
           onClick={() => (sim ? setSim(null) : startSim())}
-          className="min-h-9 rounded-xl border border-teal-200 bg-white px-3 text-xs font-medium text-teal-800 hover:bg-teal-50"
+          className="btn-outline min-h-9 text-xs"
         >
           {sim ? labels.stop : labels.play}
         </button>
