@@ -153,6 +153,7 @@ function Direction({ direction: d, lang, dict, color, schematic }: { direction: 
       )}
 
       <h4 className="mt-2 font-semibold">{dict.shuttle.timetable}</h4>
+      <p className="text-xs text-slate-600">{dict.shuttle.guamNote}</p>
       {!tt ? (
         <p className="mt-1 text-sm text-slate-500">{dict.shuttle.noTimetable}</p>
       ) : (

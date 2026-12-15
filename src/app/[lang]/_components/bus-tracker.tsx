@@ -24,6 +24,7 @@ export interface BusTrackerLabels {
   noteSchematic: string;
   detour: string;
   openMap: string;
+  guamTime: string;
 }
 
 /** 시뮬레이션: 실제 1초에 서비스 시간 3분 */
@@ -125,7 +126,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
     <section aria-label={labels.title} className="mt-3 rounded-lg border border-teal-100 bg-teal-50/50 p-3">
       <h4 className="text-sm font-semibold text-teal-900">
         🚌 {labels.title}
-        <span className="ml-2 font-mono text-xs font-normal text-slate-600">{hhmm(min)}{sim && ` · ${labels.simulating}`}</span>
+        <span className="ml-2 font-mono text-xs font-normal text-slate-600">{labels.guamTime.replace("{time}", hhmm(min))}{sim && ` · ${labels.simulating}`}</span>
       </h4>
       <div className="mt-2 flex flex-wrap items-center gap-2">
         {!sim && groups.length > 1 && (

@@ -78,13 +78,15 @@
       "tripLabel": "Trip {n} · {time} → {end}",
       "moving": "On the way",
       "noteSchematic": "Estimated from the timetable, not live GPS. Schematic redrawn from the official route map; not to scale.",
-      "detour": "On Sundays some roads are closed for an event, so the route differs from weekdays (per the official Sunday route map)."
+      "detour": "On Sundays some roads are closed for an event, so the route differs from weekdays (per the official Sunday route map).",
+      "guamTime": "Guam {time}"
     },
     "tripNo": "Trip {n}",
     "nextTrip": "Next",
     "lastBus": "Last",
     "noStop": "No stop",
     "busHere": "Bus is here now",
+    "guamNote": "🕒 All times are Guam local time (UTC+10).",
     "source": "Source",
     "checkedOn": "checked {date}",
     "disclaimer": "This is not an official app of the shuttle operators and is not affiliated with them. Timetables and routes are compiled from information the operators have made public and redrawn by us. Service may change due to traffic, weather or events, so please also check on-site notices before boarding.",
