@@ -163,7 +163,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
 
       <div className="mt-3">
         {sc ? (
-          <SchematicMap schematic={sc} stops={points} buses={buses} trips={trips} lastTrips={lastTrips} color={color} animMs={sim ? TICK_MS : 1000} zoomLabels={labels.zoom} />
+          <SchematicMap schematic={sc} stops={points} buses={buses} trips={trips} lastTrips={lastTrips} color={color} animMs={sim ? TICK_MS : 1000} zoomLabels={labels.zoom} openMapLabel={labels.openMap} />
         ) : (
           <RouteMap
             stops={points as MapStop[]}

@@ -166,6 +166,7 @@
     "allRoute": "Whole route",
     "walkMark": "Walk {min} min",
     "walkInPlace": "Walk to another stop within {place} · about {min} min ({m} m)",
+    "openMap": "Open in map",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fitRoute": "Fit to route",

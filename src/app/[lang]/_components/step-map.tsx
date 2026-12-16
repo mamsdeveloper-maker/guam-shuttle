@@ -29,6 +29,7 @@ export interface StepMapLabels {
   walkLegend: string;
   walkMark: string;
   allRoute: string;
+  openMap: string;
   zoomIn: string;
   zoomOut: string;
   fitRoute: string;
@@ -110,7 +111,7 @@ export function StepMap({ journey, date, nameOf, placeKey, placeStops, labels }:
         {tabs.length === 1 && <StatusPill tone="accent" color={view.color}>{shuttles[0].name}</StatusPill>}
         {hasWalk && <span className="inline-flex items-center gap-1 font-medium text-cyan-800"><span aria-hidden className="inline-block w-6 border-t-[3px] border-dotted border-cyan-700" />{labels.walkLegend}</span>}
       </div>
-      <SchematicMap schematic={view.sc} stops={view.stops} buses={NO_BUSES} trips={[]} lastTrips={NO_LAST} color={view.color} animMs={0} overlay={view.overlay} zoomLabels={labels} />
+      <SchematicMap schematic={view.sc} stops={view.stops} buses={NO_BUSES} trips={[]} lastTrips={NO_LAST} color={view.color} animMs={0} overlay={view.overlay} zoomLabels={labels} openMapLabel={labels.openMap} />
     </div>
   );
 }

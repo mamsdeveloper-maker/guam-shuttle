@@ -166,6 +166,7 @@
     "allRoute": "전체 경로",
     "walkMark": "도보 {min}분",
     "walkInPlace": "{place} 안에서 다른 정류장으로 걸어서 이동 · 약 {min}분 (약 {m}m)",
+    "openMap": "지도에서 보기",
     "zoomIn": "확대",
     "zoomOut": "축소",
     "fitRoute": "경로에 맞춤",

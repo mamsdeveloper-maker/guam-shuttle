@@ -88,8 +88,10 @@ const d = (pts: Pt[]) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},$
  * 공식 노선도를 본떠 다시 그린 도식 지도 위에 노선·버스를 표시.
  * 구간 경로가 정의되지 않은 정류장 쌍은 점선 직선으로 그린다(경로 미확인).
  */
-export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, color, animMs, overlay, zoomLabels }: {
+export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, color, animMs, overlay, zoomLabels, openMapLabel }: {
   schematic: Schematic;
+  /** 정류장을 누른 뒤 나오는 마커의 링크 문구 */
+  openMapLabel: string;
   /** 노선 정차 순서대로 (같은 정류장 반복 가능) */
   stops: SchematicStop[];
   buses: BusPosition[];
@@ -112,6 +114,8 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
   const full = { x: 0, y: sc.minY ?? 0, w: sc.width };
   const [view, setView] = useState(full);
   const svgRef = useRef<SVGSVGElement>(null);
+  // 잘못 눌러 바로 구글맵으로 나가지 않도록: 정류장을 누르면 마커를 띄우고, 마커를 눌러야 이동한다
+  const [selected, setSelected] = useState<string | null>(null);
   const drag = useRef<{ px: number; py: number; vx: number; vy: number } | null>(null);
   const ratio = sc.height / sc.width;
   const clampView = (v: { x: number; y: number; w: number }) => {
@@ -147,6 +151,7 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; w: number; ax: number; ay: number } | null>(null);
   const onDown = (e: React.PointerEvent) => {
+    if (!(e.target as Element).closest("[data-stop]")) setSelected(null);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const el = svgRef.current;
     if (!zoomLabels || !el) return;
@@ -217,7 +222,7 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
   return (
     <div className="relative">
     {zoomLabels && (
-      <div className="absolute right-2 top-2 z-[1] flex flex-col gap-1 text-slate-700">
+      <div className="absolute left-2 top-2 z-[1] flex flex-col gap-1 text-slate-700">
         {([["+", zoomLabels.zoomIn, () => zoomBy(1.5)], ["−", zoomLabels.zoomOut, () => zoomBy(1 / 1.5)], ...(overlay ? [["◎", zoomLabels.fitRoute, fitRoute]] : []), ["⤢", zoomLabels.resetView, () => setView(full)]] as [string, string, () => void][]).map(([sym, label, fn]) => (
           <button key={label} type="button" onClick={fn} aria-label={label} title={label} className="btn-icon">{sym}</button>
         ))}
@@ -300,9 +305,9 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
         const ty = p.anchor === "above" ? -48 : p.anchor === "below" ? 66 : 10;
         const [lx, ly] = p.labelAt ?? [p.x + tx, p.y + ty];
         return (
-          <a key={s.code} {...(s.lat != null && s.lng != null
-            ? { href: `https://www.google.com/maps/search/?api=1&query=${s.lat.toFixed(6)},${s.lng.toFixed(6)}`, target: "_blank", rel: "noopener noreferrer" }
-            : { href: s.href })} aria-label={s.name}>
+          <g key={s.code} data-stop role="button" tabIndex={0} aria-label={s.name} aria-expanded={selected === s.code} className="cursor-pointer"
+            onClick={() => setSelected(selected === s.code ? null : s.code)}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(selected === s.code ? null : s.code); } }}>
             {p.labelAt && !p.hideLabel && <line x1={p.x} y1={p.y} x2={p.anchor === "left" ? lx + 6 : lx - 6} y2={ly - 10} stroke="#475569" strokeWidth={3} />}
             <circle cx={p.x} cy={p.y} r={sc.compact ? 15 : 27} fill="#fff" stroke={on ? color : "#cbd5e1"} strokeWidth={sc.compact ? 6 : 7} />
             <text x={p.x} y={p.y + 10} textAnchor="middle" fontSize={28} fontWeight={800} fill={on ? "#1e293b" : "#94a3b8"}>{p.label}</text>
@@ -310,7 +315,7 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
               fill={on ? "#334155" : "#94a3b8"} stroke="#fff" strokeWidth={8} paintOrder="stroke">
               {s.name}
             </text>}
-          </a>
+          </g>
         );
       })}
 
@@ -378,6 +383,24 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
         );
       })}
     </svg>
+    {(() => {
+      const s = uniqueStops.find((u) => u.code === selected);
+      const p = s && sc.stops[s.code];
+      if (!s || !p) return null;
+      const left = ((p.x - view.x) / view.w) * 100;
+      const top = ((p.y - view.y) / (view.w * ratio)) * 100;
+      if (left < 0 || left > 100 || top < 0 || top > 100) return null;
+      const external = s.lat != null && s.lng != null;
+      const href = external ? `https://www.google.com/maps/search/?api=1&query=${s.lat!.toFixed(6)},${s.lng!.toFixed(6)}` : s.href;
+      const below = top < 40;
+      return (
+        <div className="absolute z-[2] w-max max-w-[75%] rounded-2xl bg-white px-3 py-2 text-center shadow-lg ring-1 ring-teal-200"
+          style={{ left: `${left}%`, top: `${top}%`, transform: `translate(-${left}%, ${below ? "22px" : "calc(-100% - 22px)"})` }}>
+          <p className="text-xs font-bold text-slate-800">📍 {s.name}</p>
+          {href && <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} onClick={() => setSelected(null)} className="btn-outline mt-1.5 min-h-9 text-xs">{openMapLabel}{external ? " ↗" : " ›"}</a>}
+        </div>
+      );
+    })()}
     </div>
   );
 }

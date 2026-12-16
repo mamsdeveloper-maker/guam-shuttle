@@ -166,6 +166,7 @@
     "allRoute": "全体ルート",
     "walkMark": "徒歩{min}分",
     "walkInPlace": "{place}内の別の停留所へ徒歩 · 約{min}分(約{m}m)",
+    "openMap": "地図で見る",
     "zoomIn": "拡大",
     "zoomOut": "縮小",
     "fitRoute": "経路に合わせる",

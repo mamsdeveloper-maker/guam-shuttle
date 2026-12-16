@@ -41,6 +41,7 @@ export interface PlanLabels {
   noMap: string;
   jcbFree: string;
   allRoute: string;
+  openMap: string;
   zoomIn: string;
   zoomOut: string;
   fitRoute: string;
