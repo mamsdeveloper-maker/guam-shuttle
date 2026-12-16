@@ -143,13 +143,50 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
     const w = Math.max(x1 - x0, (y1 - y0) / ratio);
     setView(clampView({ w, x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - (w * ratio) / 2 }));
   };
-  const onDown = (e: React.PointerEvent) => { if (view.w >= sc.width) return; drag.current = { px: e.clientX, py: e.clientY, vx: view.x, vy: view.y }; e.currentTarget.setPointerCapture(e.pointerId); };
-  const onMove = (e: React.PointerEvent) => {
-    const d0 = drag.current;
+  // 한 손가락(마우스) 드래그 = 이동(확대 중에만), 두 손가락 = 핀치 확대·축소
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ dist: number; w: number; ax: number; ay: number } | null>(null);
+  const onDown = (e: React.PointerEvent) => {
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const el = svgRef.current;
-    if (!d0 || !el) return;
+    if (!zoomLabels || !el) return;
+    if (pointers.current.size === 2) {
+      const [p, q] = [...pointers.current.values()];
+      const r = el.getBoundingClientRect();
+      const k = view.w / r.width;
+      drag.current = null;
+      // ax, ay: 두 손가락 가운데에 있던 지도 좌표 (확대하는 동안 손가락 밑에 유지)
+      pinch.current = { dist: Math.hypot(p.x - q.x, p.y - q.y) || 1, w: view.w, ax: view.x + ((p.x + q.x) / 2 - r.left) * k, ay: view.y + ((p.y + q.y) / 2 - r.top) * k };
+    } else if (pointers.current.size === 1 && view.w < sc.width) {
+      drag.current = { px: e.clientX, py: e.clientY, vx: view.x, vy: view.y };
+    }
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const el = svgRef.current;
+    if (!el) return;
+    const pc = pinch.current;
+    if (pc && pointers.current.size >= 2) {
+      const [p, q] = [...pointers.current.values()];
+      const r = el.getBoundingClientRect();
+      const w = Math.max(360, Math.min(sc.width, pc.w * pc.dist / (Math.hypot(p.x - q.x, p.y - q.y) || 1)));
+      const k = w / r.width;
+      setView(clampView({ w, x: pc.ax - ((p.x + q.x) / 2 - r.left) * k, y: pc.ay - ((p.y + q.y) / 2 - r.top) * k }));
+      return;
+    }
+    const d0 = drag.current;
+    if (!d0) return;
+    if (Math.hypot(e.clientX - d0.px, e.clientY - d0.py) < 4) return;
+    // 실제로 끌기 시작한 뒤에 잡아야 확대 중에도 정류장 링크를 누를 수 있다
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId);
     const k = view.w / el.clientWidth;
     setView(clampView({ w: view.w, x: d0.vx - (e.clientX - d0.px) * k, y: d0.vy - (e.clientY - d0.py) * k }));
+  };
+  const onUp = (e: React.PointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    drag.current = null;
+    if (pointers.current.size < 2) pinch.current = null;
   };
   const pathOf = (from: number, to: number): { pts: Pt[]; known: boolean } => {
     const a = stops[from].code;
@@ -181,13 +218,13 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
     <div className="relative">
     {zoomLabels && (
       <div className="absolute right-2 top-2 z-[1] flex flex-col gap-1 text-slate-700">
-        {([["+", zoomLabels.zoomIn, () => zoomBy(1.5)], ["−", zoomLabels.zoomOut, () => zoomBy(1 / 1.5)], ["◎", zoomLabels.fitRoute, fitRoute], ["⤢", zoomLabels.resetView, () => setView(full)]] as [string, string, () => void][]).map(([sym, label, fn]) => (
+        {([["+", zoomLabels.zoomIn, () => zoomBy(1.5)], ["−", zoomLabels.zoomOut, () => zoomBy(1 / 1.5)], ...(overlay ? [["◎", zoomLabels.fitRoute, fitRoute]] : []), ["⤢", zoomLabels.resetView, () => setView(full)]] as [string, string, () => void][]).map(([sym, label, fn]) => (
           <button key={label} type="button" onClick={fn} aria-label={label} title={label} className="btn-icon">{sym}</button>
         ))}
       </div>
     )}
-    <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.w * ratio}`} className={`h-auto w-full rounded-lg border border-slate-200 ${zoomed ? "cursor-grab touch-none active:cursor-grabbing" : ""}`} role="img"
-      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+    <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.w * ratio}`} className={`h-auto w-full rounded-lg border border-slate-200 ${zoomed ? "cursor-grab touch-none active:cursor-grabbing" : zoomLabels ? "touch-pan-y" : ""}`} role="img"
+      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={onUp}>
       <defs>
         <filter id={shadowId} x="-20%" y="-40%" width="140%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="#0f172a" floodOpacity="0.28" /></filter>
         <marker id={arrowId} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="34" markerHeight="34" markerUnits="userSpaceOnUse" orient="auto">

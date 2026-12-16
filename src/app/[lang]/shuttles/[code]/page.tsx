@@ -125,7 +125,7 @@ function Direction({ direction: d, lang, dict, color, schematic }: { direction: 
           groups={tt && !tt.upcoming ? tt.groups : []}
           groupLabels={tt && !tt.upcoming ? tt.groups.map((g) => days(g.weekdays)) : []}
           color={color}
-          labels={{ ...dict.shuttle.live, openMap: dict.common.openMap }}
+          labels={{ ...dict.shuttle.live, openMap: dict.common.openMap, zoom: { zoomIn: dict.plan.zoomIn, zoomOut: dict.plan.zoomOut, fitRoute: dict.plan.fitRoute, resetView: dict.plan.resetView } }}
         />
         <details className="mt-2 text-sm">
           <summary className="min-h-11 cursor-pointer py-2 font-medium text-teal-800">{dict.shuttle.stopDetails}</summary>

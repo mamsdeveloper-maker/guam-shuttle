@@ -11,6 +11,7 @@ import { SegmentedTabs } from "./segmented-tabs";
 
 export interface BusTrackerLabels {
   title: string;
+  zoom: { zoomIn: string; zoomOut: string; fitRoute: string; resetView: string };
   none: string;
   next: string;
   atStop: string;
@@ -162,7 +163,7 @@ export function BusTracker({ points, groups, groupLabels, color, labels, schemat
 
       <div className="mt-3">
         {sc ? (
-          <SchematicMap schematic={sc} stops={points} buses={buses} trips={trips} lastTrips={lastTrips} color={color} animMs={sim ? TICK_MS : 1000} />
+          <SchematicMap schematic={sc} stops={points} buses={buses} trips={trips} lastTrips={lastTrips} color={color} animMs={sim ? TICK_MS : 1000} zoomLabels={labels.zoom} />
         ) : (
           <RouteMap
             stops={points as MapStop[]}
