@@ -1,5 +1,6 @@
 import { ActionForm, Field, inputClass } from "../_components/action-form";
 import { signIn } from "../_lib/actions";
+import { PasswordInput } from "../_components/password-input";
 
 export default function LoginPage() {
   return (
@@ -11,7 +12,7 @@ export default function LoginPage() {
           <input name="email" type="email" autoComplete="username" required className={inputClass} />
         </Field>
         <Field label="비밀번호">
-          <input name="password" type="password" autoComplete="current-password" required className={inputClass} />
+          <PasswordInput name="password" autoComplete="current-password" />
         </Field>
       </ActionForm>
     </div>
