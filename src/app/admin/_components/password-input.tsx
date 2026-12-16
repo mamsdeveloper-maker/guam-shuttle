@@ -8,7 +8,7 @@ export function PasswordInput({ name, autoComplete }: { name: string; autoComple
   return (
     <span className="relative block">
       <input name={name} type={show ? "text" : "password"} autoComplete={autoComplete} required
-        autoCapitalize="none" spellCheck={false} className={`${inputClass} w-full !pr-11`} />
+        autoCapitalize="none" spellCheck={false} className={`${inputClass} w-full !pr-11 [&::-ms-reveal]:hidden [&::-ms-clear]:hidden`} />
       <button type="button" onClick={() => setShow(!show)} aria-pressed={show}
         aria-label={show ? "비밀번호 숨기기" : "비밀번호 보기"}
         className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-slate-500 hover:text-teal-700">
