@@ -305,7 +305,7 @@ export function SchematicMap({ schematic: sc, stops, buses, trips, lastTrips, co
         const ty = p.anchor === "above" ? -48 : p.anchor === "below" ? 66 : 10;
         const [lx, ly] = p.labelAt ?? [p.x + tx, p.y + ty];
         return (
-          <g key={s.code} data-stop role="button" tabIndex={0} aria-label={s.name} aria-expanded={selected === s.code} className="cursor-pointer"
+          <g key={s.code} data-stop role="button" tabIndex={0} aria-label={s.name} aria-expanded={selected === s.code} className="cursor-pointer outline-none [-webkit-tap-highlight-color:transparent] [&:focus-visible>circle]:stroke-teal-500"
             onClick={() => setSelected(selected === s.code ? null : s.code)}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(selected === s.code ? null : s.code); } }}>
             {p.labelAt && !p.hideLabel && <line x1={p.x} y1={p.y} x2={p.anchor === "left" ? lx + 6 : lx - 6} y2={ly - 10} stroke="#475569" strokeWidth={3} />}
